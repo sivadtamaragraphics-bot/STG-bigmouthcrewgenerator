@@ -538,6 +538,21 @@ const FIT={
  "Graduation":"Business Casual; Cocktail Dress; Business Suit; Two-Piece Set"};
 const LOCFIT={"Pretty Girls":"Luxury Boutique; Mall; Rooftop Lounge; Brunch Spot; Vanity Room; City Street; Red Carpet; Beach","Cookout":"Backyard; Cookout / BBQ; Family Reunion; Park; Front Porch","Grandparents":"Front Porch; Living Room; Den with Recliner; Church; Dining Room; Backyard","Church":"Church","School":"Classroom; School Hallway; Cafeteria; Principal's Office","Salon & Barber":"Barbershop; Beauty Salon; Nail Salon","Boss":"Office; Boardroom; City Street; Rooftop Lounge","Glam":"Vanity Room; Walk-In Closet; Red Carpet; Luxury Boutique","Shopping":"Mall; Luxury Boutique; City Street","Attitude":"City Street; Graffiti Wall Backdrop; Rooftop Lounge; Brunch Spot","Girlfriends":"Brunch Spot; Rooftop Lounge; Beach; Living Room; Mall","Fresh Fellas":"City Street; Car Wash; Rooftop Lounge; Park; Driveway; Graffiti Wall Backdrop","Home & Lounge":"Living Room; Den with Recliner; Bedroom; Front Porch","Kids":"Park; Kid's Bedroom; Classroom; Backyard; School Hallway","Birthday":"Birthday Party; Balloon Wall Backdrop; Living Room","Christmas":"Living Room; Kitchen","Homecoming":"HBCU Homecoming Tailgate; Stadium on Game Day","Juneteenth":"Cookout / BBQ; Park; Backyard","Love":"Red Carpet; Rooftop Lounge; Wedding Reception","Graduation":"Graduation"};
 const LOUNGE=["Robe & House Shoes","Pajamas","Loungewear"],DRESSY=["Glam Sequins","High Fashion Couture","Cocktail Dress","Ball Gown","Jumpsuit","Church Clothes / Sunday Best","Business Suit","Power Suit","Tailored Tuxedo"];
+function isPretty(){return val("roles").some(r=>{const o=F.roles.opts.find(x=>x.label===r);return o&&o.t.includes("P")})||has("fdet","Pretty Doll Face");}
+const PRETTY={expr:["Pretty Smile","Wide Grin","Smirk","Closed-Lip Smile","Sly Closed Smirk","Playful Wink","Side-Eye Grin","Pouty Lips","Cheesing Hard","Smug Grin"],
+ makeup:["Full Glam","Soft Glam","Editorial Glam"],lashes:["Mega Volume","Dramatic Volume","Wispy Mink","Fluttery"],
+ nails:["Almond","Coffin","Stiletto","Rhinestone Nails","Chrome","French Tip","Airbrush Art Nails"],lipf:["High Gloss","Glass Gloss","Wet Look","Gloss Streaks","Sparkle Flecks"],
+ hacc:["Rhinestone Clips","Pearl Pins","Hair Cuffs","Laid Edges","Headband","Silk Scarf","Bobby Pin Set"],
+ shoes:["Designer Heels","Platform Heels","Stilettos","Red-Bottom Heels","Strappy Sandals","Designer Sneakers","Chunky Sneakers","Ankle Boots","Thigh-High Boots"],
+ dressy:["Designer Heels","Platform Heels","Stilettos","Red-Bottom Heels","Strappy Sandals"]};
+function prettyUp(sid){
+  if(!isPretty()||isKid())return;
+  const keep=(id,list,n)=>{const v=val(id).filter(x=>list.includes(x));st[id]=v.length?v:(n===0?[]:[rand(list)]);};
+  if(sid==="mouth"){keep("expr",PRETTY.expr);keep("lipf",PRETTY.lipf);}
+  if(sid==="face"){keep("makeup",PRETTY.makeup);keep("lashes",PRETTY.lashes);keep("nails",PRETTY.nails);if(!has("fdet","Flawless Glowing Skin"))st.fdet=[...val("fdet").slice(0,2),"Flawless Glowing Skin"];}
+  if(sid==="hair")keep("hacc",PRETTY.hacc,0);
+  if(sid==="fashion"){keep("fabric",["Satin","Silk","Sequins","Leather","Velvet","Rhinestone Trim","Metallic"],0);keep("jewel",["Big Hoop Earrings","Diamond Studs","Tennis Bracelets","Stacked Rings","Pendant Necklace","Pearl Necklace","Cuban Link Chain","Bangles","Statement Ring"]);}
+}
 function fitOutfit(){
   const hits=themeHits(),names=new Set(hits.flatMap(t=>FIT[t.l]?FIT[t.l].split("; "):[]));
   let pool=F.outfit.opts.filter(o=>allowed("outfit",o)&&(names.size?names.has(o.label):["Everyday","Street & Sport"].includes(o.group)));
@@ -545,7 +560,8 @@ function fitOutfit(){
   if(pool.length)st.outfit=[rand(pool).label];
   const of=val("outfit")[0]||"",men=gender()==="Male";
   let sh;
-  if(LOUNGE.includes(of))sh=["House Slippers","Fuzzy Slippers","Slides","Socks with Slides"];
+  if(isPretty()&&!isKid())sh=DRESSY.includes(of)?PRETTY.dressy:PRETTY.shoes;
+  else if(LOUNGE.includes(of))sh=["House Slippers","Fuzzy Slippers","Slides","Socks with Slides"];
   else if(DRESSY.includes(of))sh=men?["Dress Shoes","Loafers","Church Shoes"]:["High Heels","Stilettos","Platform Heels","Designer Heels","Red-Bottom Heels","Strappy Sandals"];
   else sh=F.shoes.opts.filter(o=>["Sneakers","Boots","Easy"].includes(o.group)&&!["House Slippers","Fuzzy Slippers"].includes(o.label)).map(o=>o.label);
   sh=sh.filter(l=>{const o=F.shoes.opts.find(x=>x.label===l);return o&&allowed("shoes",o)&&!o.t.includes("x")});
@@ -698,7 +714,7 @@ const MOUTH={
  "Signature Big Mouth":"an enormous, exaggerated mouth that stretches ear to ear, wider than the cheeks, filling the entire lower half of the face from just under the nose to the chin, with gigantic, ultra-thick, puffy, sculpted lips",
  "Maximum Exaggerated":"a wildly exaggerated mouth that stretches past the cheeks from ear to ear and takes over the whole lower two-thirds of the face, with colossal, ultra-thick, puffy, sculpted lips"};
 const DNA="SIGNATURE BIG MOUTH STYLE (the most important part of this image): the mouth is the star of the character and the first thing you see. It is drawn horizontally wide, never small and never normal-sized, whether it is open or closed. The whole lower face is blown up: an oversized jaw, chin and cheeks, with the mouth stretching past the sides of the face. The face has a small button nose, big expressive eyes and full, round cheeks. The head is an oversized caricature head on a smaller stylized body.";
-function dna(){const f=val("lipf"),matte=f.includes("Matte")||f.includes("Satin");const shut=val("expr").some(e=>/Closed-Eye|Wink/.test(e));return DNA+(shut?"":" The eyes are open, big and expressive, with the irises and pupils clearly visible, never closed, squinted shut or hidden by the smile.")+(matte?"":" The huge lips have a mirror-like high-gloss shine with bright highlights.");}
+function dna(){if(isPretty()&&!isKid()){const f0=val("lipf"),m0=f0.includes("Matte")||f0.includes("Satin");const sh0=val("expr").some(e=>/Closed-Eye|Wink/.test(e));return DNA.replace("The whole lower face is blown up: an oversized jaw, chin and cheeks, with the mouth stretching past the sides of the face.","The mouth stretches past the sides of the face, while the jawline, chin and cheeks stay soft, smooth and feminine, so the face reads as pretty and glamorous, not chunky.")+(sh0?"":" The eyes are open, big and expressive, with the irises and pupils clearly visible, never closed, squinted shut or hidden by the smile.")+(m0?"":" The huge lips have a mirror-like high-gloss shine with bright highlights.");}const f=val("lipf"),matte=f.includes("Matte")||f.includes("Satin");const shut=val("expr").some(e=>/Closed-Eye|Wink/.test(e));return DNA+(shut?"":" The eyes are open, big and expressive, with the irises and pupils clearly visible, never closed, squinted shut or hidden by the smile.")+(matte?"":" The huge lips have a mirror-like high-gloss shine with bright highlights.");}
 const EXPR={
  "Belly Laugh":["open","a giant ear-to-ear belly laugh, the huge mouth stretched wide open in a crescent, eyes open and sparkling"],
  "Gasping":["open","a gasp, the huge mouth stretched wide open horizontally in a giant D shape that still spans ear to ear"],
@@ -966,6 +982,7 @@ const STORY=new Set(["tmode","place","roles","story","gender","age","loc","ride"
 function rollLook(sid){
   const s=SECTIONS.find(x=>x.id===sid);
   s.fields.forEach(f=>{if(!STORY.has(f.id))rollField(f);});
+  prettyUp(sid);
   if(sid==="mouth"&&has("age","Toddler (2–4)")){st.braces=[];st.bands=[];}
   if(sid==="mouth"&&exprType()==="closed"){st.braces=[];st.bands=[];}
   if(sid==="scene"&&val("ccolor").length)st.bgc=[];
