@@ -289,8 +289,8 @@ const SECTIONS=[
   {id:"msize",label:"Mouth Size",type:"one",keep:1,o:"Big; Bigger; Signature Big Mouth; Maximum Exaggerated"},
   {id:"expr",label:"Expression",type:"multi",max:2,g:{
     "Mouth Open":"Belly Laugh; Gasping; Screaming Laugh; Shocked; Singing Loud; Talking Mid-Sentence; Tongue-Out Laugh",
-    "Teeth Showing":"Cheesing Hard; Mischievous Grin; Playful Wink|x; Pretty Smile; Side-Eye Grin; Smug Grin; Wide Grin",
-    "Lips Closed":"Closed-Lip Smile; Lip Bite; Pouty Lips; Pursed Lips Side-Eye; Sly Closed Smirk; Smirk; Unbothered Closed-Eye Smile|x; Unimpressed Flat Lips"}},
+    "Teeth Showing":"Cheesing Hard; Mischievous Grin; Playful Wink|x; Pretty Smile; Side-Eye Grin; Smirk; Smug Grin; Wide Grin",
+    "Lips Closed":"Closed-Lip Smile|x; Lip Bite|x; Pouty Lips|x; Pursed Lips Side-Eye|x; Sly Closed Smirk|x; Unbothered Closed-Eye Smile|x; Unimpressed Flat Lips|x"}},
   {id:"att",label:"Attitude",type:"multi",max:2,rmax:2,o:"Bougie; Boss; Confident; Dramatic; Goofy; Grumpy; Joyful; Mischievous; Petty; Proud; Sassy; Shady; Unbothered; Wholesome"},
   {id:"lipc",label:"Lip Color",type:"multi",max:3,g:{
     "Natural":"No Added Color (Natural)",
@@ -342,7 +342,7 @@ const SECTIONS=[
     "Dressy":"Ball Gown|f; Church Clothes / Sunday Best; Cocktail Dress|af; Glam Sequins|f; High Fashion Couture; Jumpsuit|f; Tailored Tuxedo|m",
     "Celebration":"Wedding Gown|afx; Bridesmaid Dress|afx; Cap & Gown|x; Maternity Dress|afx; Birthday Glam with Sash|fx",
     "Themed":"Fantasy Couture|x; Holiday Sweater|x; Sorority Chic|af; Fraternity Style|am; Western Wear|x; Winter Coat & Scarf"}},
-  {id:"ccolor",label:"Color Story",type:"multi",max:2,o:"All Black; All White; Black & Gold; Denim Blue; Earth Tones; Emerald & Gold; Holiday Red & Green|x; Match the Lip Color|f; Metallic; Monochrome; Orange & Hot Pink|f; Pastels|f; Pink & Green|f; Purple & Silver; Red & Black; Royal Blue & Silver; Vibrant Rainbow|f; Baby Blue & White; Black & Silver; Black & White; Blush & Gold|f; Burgundy & Gold; Camel & Cream; Champagne & Ivory; Chocolate & Caramel; Coral & Turquoise; Crimson & Cream; Emerald & Black; Forest Green & Gold; Gray & Silver; Hot Pink & Lime|f; Jewel Tones; Lavender & Silver|f; Lilac & White|f; Mint & Peach|f; Navy & Gold; Navy & Red; Neon Brights; Olive & Tan; Orange & Navy; Pink & Black|f; Purple & Gold; Red, Black & Green; Red & White; Rose Gold & Blush|f; Royal Blue & Gold; Sage & Cream; Teal & Gold; Tiffany Blue & White; Wine & Gold; Yellow & Black"},
+  {id:"ccolor",label:"Color Story",type:"multi",max:2,o:"All Black; All White; Black & Gold; Denim Blue; Earth Tones|x; Emerald & Gold; Holiday Red & Green|x; Match the Lip Color|f; Metallic|x; Monochrome; Orange & Hot Pink|f; Pastels|f; Pink & Green|f; Purple & Silver; Red & Black; Royal Blue & Silver; Vibrant Rainbow|fx; Baby Blue & White; Black & Silver; Black & White; Blush & Gold|f; Burgundy & Gold; Camel & Cream; Champagne & Ivory; Chocolate & Caramel; Coral & Turquoise; Crimson & Cream; Emerald & Black; Forest Green & Gold; Gray & Silver; Hot Pink & Lime|f; Jewel Tones|x; Lavender & Silver|f; Lilac & White|f; Mint & Peach|f; Navy & Gold; Navy & Red; Neon Brights|x; Olive & Tan; Orange & Navy; Pink & Black|f; Purple & Gold; Red, Black & Green; Red & White; Rose Gold & Blush|f; Royal Blue & Gold; Sage & Cream; Teal & Gold; Tiffany Blue & White; Wine & Gold; Yellow & Black"},
   {id:"fabric",label:"Fabric & Texture",type:"multi",max:2,rnd:.6,o:"Chenille; Denim; Faux Fur|f; Knit; Leather; Metallic; Quilted; Rhinestone Trim|f; Satin; Sequins|f; Silk; Velvet"},
   {id:"designer",label:"Designer Inspiration",type:"multi",max:2,rnd:.5,logo:1,o:"Balenciaga; Bottega Veneta; Burberry; Chanel; Christian Dior; Christian Louboutin; Fendi; Gucci; Hermès; Jordan; Louis Vuitton; Nike; Off-White; Prada; Saint Laurent; Tom Ford; Valentino; Versace"},
   {id:"jewel",label:"Jewelry",type:"multi",max:3,rmax:2,o:"Anklet|af; Bangles; Big Hoop Earrings|f; Brooch|af; Cuban Link Chain; Diamond Studs; Gold Chains; Iced-Out Watch|a; Nameplate Necklace; Pearl Necklace|f; Pendant Necklace; Stacked Rings; Statement Ring; Tennis Bracelets; Watch"},
@@ -557,7 +557,7 @@ const FIT={
 const LOCFIT={"Wedding":"Wedding Reception; Banquet Hall; Red Carpet","Anniversary":"Anniversary Dinner; Rooftop Lounge; Beach","Baby Shower":"Baby Shower Party; Backyard; Banquet Hall","Graduation":"Graduation; Banquet Hall; Backyard","Pretty Girls":"Luxury Boutique; Mall; Rooftop Lounge; Brunch Spot; Vanity Room; City Street; Red Carpet; Beach","Cookout":"Backyard; Cookout / BBQ; Family Reunion; Park; Front Porch","Grandparents":"Front Porch; Living Room; Den with Recliner; Church; Dining Room; Backyard","Church":"Church","School":"Classroom; School Hallway; Cafeteria; Principal's Office","Salon & Barber":"Barbershop; Beauty Salon; Nail Salon","Boss":"Office; Boardroom; City Street; Rooftop Lounge","Glam":"Vanity Room; Walk-In Closet; Red Carpet; Luxury Boutique","Shopping":"Mall; Luxury Boutique; City Street","Attitude":"City Street; Graffiti Wall Backdrop; Rooftop Lounge; Brunch Spot","Girlfriends":"Brunch Spot; Rooftop Lounge; Beach; Living Room; Mall","Fresh Fellas":"City Street; Car Wash; Rooftop Lounge; Park; Driveway; Graffiti Wall Backdrop","Home & Lounge":"Living Room; Den with Recliner; Bedroom; Front Porch","Kids":"Park; Kid's Bedroom; Classroom; Backyard; School Hallway","Birthday":"Birthday Party; Balloon Wall Backdrop; Living Room","Christmas":"Living Room; Kitchen","Homecoming":"HBCU Homecoming Tailgate; Stadium on Game Day","Juneteenth":"Cookout / BBQ; Park; Backyard","Love":"Red Carpet; Rooftop Lounge; Wedding Reception","Graduation":"Graduation"};
 const LOUNGE=["Robe & House Shoes","Pajamas","Loungewear"],DRESSY=["Glam Sequins","High Fashion Couture","Cocktail Dress","Ball Gown","Jumpsuit","Church Clothes / Sunday Best","Business Suit","Power Suit","Tailored Tuxedo"];
 function isPretty(){if(has("beauty","Funny Character Look"))return false;return has("beauty","Pretty & Glam")||has("beauty","Natural Pretty")||val("roles").some(r=>{const o=F.roles.opts.find(x=>x.label===r);return o&&o.t.includes("P")})||has("fdet","Pretty Doll Face");}
-const PRETTY={expr:["Pretty Smile","Wide Grin","Smirk","Closed-Lip Smile","Sly Closed Smirk","Playful Wink","Side-Eye Grin","Pouty Lips","Cheesing Hard","Smug Grin"],
+const PRETTY={expr:["Pretty Smile","Wide Grin","Smirk","Playful Wink","Side-Eye Grin","Cheesing Hard","Smug Grin","Mischievous Grin"],
  makeup:["Full Glam","Soft Glam","Editorial Glam"],lashes:["Mega Volume","Dramatic Volume","Wispy Mink","Fluttery"],
  nails:["Almond","Coffin","Stiletto","Rhinestone Nails","Chrome","French Tip","Airbrush Art Nails"],lipf:["High Gloss","Glass Gloss","Wet Look","Gloss Streaks","Sparkle Flecks"],
  hacc:["Rhinestone Clips","Pearl Pins","Hair Cuffs","Laid Edges","Headband","Silk Scarf","Bobby Pin Set"],
@@ -734,12 +734,13 @@ const lo=a=>a.map(x=>Object.values(cu).includes(x)?x:x.toLowerCase().replace(/\b
 const an=w=>/^[aeiou]/i.test(w)?"an":"a";
 const AGEW={"Toddler (2–4)":"toddler","Kid (5–9)":"little","Tween (10–12)":"tween","Teen (13–17)":"teenage","Young Adult (18–25)":"young adult","Adult (26–39)":"adult","Mature (40–59)":"mature","Senior (60+)":"senior"};
 const MOUTH={
- "Big":"a huge mouth that stretches across most of the face width, with very thick, puffy lips",
- "Bigger":"an enormous mouth that stretches nearly ear to ear, wider than the cheeks, with ultra-thick, puffy lips",
- "Signature Big Mouth":"an enormous, exaggerated mouth that stretches ear to ear, wider than the cheeks, filling the entire lower half of the face from just under the nose to the chin, with gigantic, ultra-thick, puffy, sculpted lips",
- "Maximum Exaggerated":"a wildly exaggerated mouth that stretches past the cheeks from ear to ear and takes over the whole lower two-thirds of the face, with colossal, ultra-thick, puffy, sculpted lips"};
-const DNA="SIGNATURE BIG MOUTH STYLE (the most important part of this image): the mouth is the star of the character and the first thing you see. It is drawn horizontally wide, never small and never normal-sized, whether it is open or closed. The whole lower face is blown up: an oversized jaw, chin and cheeks, with the mouth stretching past the sides of the face. The face has a small button nose, big expressive eyes and full, round cheeks. The head is an oversized caricature head on a smaller stylized body.";
-function dna(){if(isPretty()&&!isKid()){const f0=val("lipf"),m0=f0.includes("Matte")||f0.includes("Satin");const sh0=val("expr").some(e=>/Closed-Eye|Wink/.test(e));return DNA.replace("The whole lower face is blown up: an oversized jaw, chin and cheeks, with the mouth stretching past the sides of the face.","The mouth stretches past the sides of the face, while the jawline, chin and cheeks stay soft, smooth and feminine, so the face reads as pretty and glamorous, not chunky.")+(sh0?"":" The eyes are open, big and expressive, with the irises and pupils clearly visible, never closed, squinted shut or hidden by the smile.")+(m0?"":" The huge lips have a mirror-like high-gloss shine with bright highlights.");}const f=val("lipf"),matte=f.includes("Matte")||f.includes("Satin");const shut=val("expr").some(e=>/Closed-Eye|Wink/.test(e));return DNA+(shut?"":" The eyes are open, big and expressive, with the irises and pupils clearly visible, never closed, squinted shut or hidden by the smile.")+(matte?"":" The huge lips have a mirror-like high-gloss shine with bright highlights.");}
+ "Big":"a big mouth that spans most of the lower face, with full, thick, glossy lips",
+ "Bigger":"an extra-large mouth that spans almost the full width of the lower face, with very full, thick, sculpted lips",
+ "Signature Big Mouth":"the signature oversized mouth that spans nearly ear to ear across the lower face, staying inside the face outline, with big, full, thick, sculpted, glossy lips",
+ "Maximum Exaggerated":"a wildly exaggerated mouth that stretches past the cheeks from ear to ear and takes over most of the lower face, with colossal, thick, sculpted lips"};
+const DNA="SIGNATURE BIG MOUTH STYLE (the most important part of this image): the mouth is the star of the character and the first thing you see. It is drawn horizontally wide, never small and never normal-sized, whether it is open or closed. The face keeps a natural oval or heart shape with full, round cheeks and a defined chin. It is NOT widened, flattened or stretched sideways, and the mouth stays inside the outline of the face. The face has a small button nose, big expressive eyes and full, round cheeks. The head is an oversized caricature head on a smaller stylized body.";
+function dnaTeeth(){return exprType()==="closed"?"":" The giant glossy lips frame a wide, toothy grin with a full row of big, bright teeth, the signature look.";}
+function dna(){if(isPretty()&&!isKid()){const f0=val("lipf"),m0=f0.includes("Matte")||f0.includes("Satin");const sh0=val("expr").some(e=>/Closed-Eye|Wink/.test(e));return DNA.replace("The face keeps a natural oval or heart shape with full, round cheeks and a defined chin.","The face keeps a pretty, soft oval or heart shape with a smooth, feminine jawline, a defined chin and lifted cheeks, so it reads as glamorous, not chunky.")+(sh0?"":" The eyes are open, big and expressive, with the irises and pupils clearly visible, never closed, squinted shut or hidden by the smile.")+(m0?"":" The huge lips have a mirror-like high-gloss shine with bright highlights.");}const f=val("lipf"),matte=f.includes("Matte")||f.includes("Satin");const shut=val("expr").some(e=>/Closed-Eye|Wink/.test(e));return DNA+(shut?"":" The eyes are open, big and expressive, with the irises and pupils clearly visible, never closed, squinted shut or hidden by the smile.")+(matte?"":" The huge lips have a mirror-like high-gloss shine with bright highlights.");}
 const EXPR={
  "Belly Laugh":["open","a giant ear-to-ear belly laugh, the huge mouth stretched wide open in a crescent, eyes open and sparkling"],
  "Gasping":["open","a gasp, the huge mouth stretched wide open horizontally in a giant D shape that still spans ear to ear"],
@@ -760,7 +761,7 @@ const EXPR={
  "Pouty Lips":["closed","huge pouty lips pushed out, giving attitude"],
  "Pursed Lips Side-Eye":["closed","the huge lips pursed tight to one side while the eyes cut sideways, throwing shade"],
  "Sly Closed Smirk":["closed","a sly closed-mouth smirk, the huge lips pulled up on one side"],
- "Smirk":["closed","a giant lopsided smirk with the huge lips closed, one corner pulled high"],
+ "Smirk":["teeth","a giant lopsided smirk-grin, one corner pulled high, with the teeth showing on that side"],
  "Unbothered Closed-Eye Smile":["closed","eyes closed in a peaceful, unbothered giant closed-lip smile"],
  "Unimpressed Flat Lips":["closed","unimpressed, the huge lips pressed into a long flat line, one eyebrow raised"]};
 const exprType=()=>{const e=val("expr")[0];return e&&EXPR[e]?EXPR[e][0]:(cu.expr?"custom":"teeth");};
@@ -817,6 +818,7 @@ function parts(mode){
   P.teeth=[t.length?L(t.map(x=>/Smile$/.test(x)?`${an(x)} ${lo([x])[0]}`:`${/Tooth$/.test(x)?an(x)+" ":""}${lo([x])[0]}`))+(t.some(x=>/Smile$/.test(x))&&t.length===1?"":" showing in the smile"):"a full set of detailed, evenly formed teeth",
     br.length?`${L(br.map(x=>x.toLowerCase()))}${bd.length?" with "+L(lo(bd))+" bands":""}`:"",
     md.length?L(lo(md)):""].filter(Boolean).join(", ");
+  if(exprType()==="closed")P.mouth+=". With the mouth closed, the lips are still beautifully shaped like glam lip filler: a clear lip line, a defined cupid's bow, neat corners and a soft smile curve, never a shapeless puffy blob or a fish-like or creature-like mouth";
   if(exprType()==="closed")P.teeth=[br.length?"the teeth and braces stay completely hidden behind the closed lips":"the teeth stay hidden behind the closed lips",md.length?L(lo(md)):""].filter(Boolean).join(", ");
   if(br.length&&exprType()!=="closed")P.teeth+=". The braces are attached only to the front of the teeth, inside the mouth, never on, over or wrapped around the lips";
   // face
@@ -829,7 +831,7 @@ function parts(mode){
   const of=g("outfit"),cc=g("ccolor"),fb=g("fabric"),ds=g("designer"),jw=g("jewel"),sh=g("shoes");
   let fa=of.length?`wearing ${L(lo(of))}`:"";
   if(fb.length)fa+=`${fa?" ":"wearing an outfit "}in ${L(lo(fb))}`;
-  if(cc.length)fa+=`${fa?", with":"with"} ${cc[0]==="Match the Lip Color"&&cc.length===1?"a color story that matches the lip color":an(cc[0])+" "+L(lo(cc))+" color story"}`;
+  if(cc.length)fa+=`${fa?", with":"with"} ${cc[0]==="Match the Lip Color"&&cc.length===1?"a color story that matches the lip color":an(cc[0])+" "+L(lo(cc))+" color story"}${/Rainbow|Neon|Jewel/.test(cc.join())?"":", using only those colors (no rainbow stripes or extra colors), carried through the outfit, accessories, lips, nails and shoes"}`;
   if(ds.length)fa+=`${fa?", ":""}${logos?`styled in ${L(ds)} fashion with visible ${L(ds)} logos`:`luxury styling inspired by ${L(ds)}, with no visible brand logos`}`;
   if(jw.length)fa+=`${fa?", ":""}${L(lo(jw))}`;
   if(sh.length)fa+=`${fa?", and ":""}${L(lo(sh))}`;
@@ -934,7 +936,7 @@ function buildPrompt(mode){
   }
   let out=[];
   out.push(`Create a bold, highly exaggerated Big Mouth caricature illustration ${P.styleS} of ${P.subject}.${P.subjX?" "+P.subjX:""}`);
-  out.push(dna());
+  out.push(dna()+dnaTeeth());
   out.push(`${isGroup()?"Every character has":"The character has"} ${P.mouth}. Lips: ${P.lips}. Teeth: ${P.teeth}.`);
   const looks=[P.body&&`${cap(P.body)}.`,P.face&&`${cap(P.face)}.`,P.hair&&`${cap(P.hair)}.`,P.fashion&&`${cap(P.fashion)}.`].filter(Boolean);
   if(looks.length)out.push(looks.join(" "));
