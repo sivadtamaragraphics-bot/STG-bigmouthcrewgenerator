@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STG Big Mouth Studio</title>
+<meta name="claude:search" content="A prompt generator for exaggerated big-mouth cartoon characters. Pick a preset or build a character across ten sections covering cast, identity, mouth, glam, hair, fashion, scene, props, holiday and style, then copy regular, exaggerated, alternative or Grok image prompts. Dark black page with pink buttons and green accents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0A0B;--card:#141417;--card2:#1c1c21;--line:#2b2b33;
+  --pink:#FF3E88;--pink2:#FF74AC;--green:#22C579;--green2:#55E39D;
+  --white:#FAFAF9;--muted:#a6a6b0;--r:16px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.45}
+button,input{font-family:inherit}
+.wrap{max-width:1340px;margin:0 auto;padding:28px 22px 0}
+h1,h2,h3{font-family:"Bricolage Grotesque",Inter,sans-serif;margin:0}
+
+/* header */
+.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;padding-bottom:26px;border-bottom:1px solid var(--line)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--green2);border:1px solid #22c57955;padding:7px 14px;border-radius:999px}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--pink);display:inline-block}
+.hero h1{font-size:clamp(38px,5.4vw,66px);font-weight:800;line-height:1;margin-top:16px;letter-spacing:-.02em}
+.hero h1 span{color:var(--pink)}
+.hero p{color:var(--muted);max-width:640px;margin:12px 0 0;font-size:16px}
+.howto{display:flex;gap:10px;flex-wrap:wrap}
+.step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:13px;color:var(--muted)}
+.step b{color:var(--white);display:block;font-size:13px}
+
+/* presets */
+.block{margin-top:28px}
+.block-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.kicker{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--pink2)}
+.block-head h2{font-size:28px;font-weight:800;margin-top:4px}
+.search{background:var(--card);border:1px solid var(--line);color:var(--white);border-radius:999px;padding:10px 16px;min-width:240px;outline:none}
+.search:focus{border-color:var(--green)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.fchip{background:transparent;border:1px solid var(--line);color:var(--white);padding:7px 14px;border-radius:999px;cursor:pointer;font-weight:600;font-size:13px}
+.fchip:hover{border-color:var(--green)}
+.fchip.on{background:var(--green);border-color:var(--green);color:var(--bg)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:8px;position:relative;overflow:hidden}
+.pcard:before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:linear-gradient(90deg,var(--pink),var(--green))}
+.pcard h3{font-size:18px;font-weight:800}
+.pcard p{margin:0;color:var(--muted);font-size:13px;flex:1}
+.ptags{display:flex;gap:6px;flex-wrap:wrap}
+.ptags span{font-size:11px;font-weight:700;color:var(--green2);background:#22c5791a;border-radius:999px;padding:3px 9px}
+.pbtns{display:flex;gap:8px;margin-top:4px}
+.btn{border:0;border-radius:12px;padding:10px 14px;font-weight:700;cursor:pointer;font-size:14px;transition:.15s}
+.btn.pink{background:var(--pink);color:var(--white)}
+.btn.pink:hover{background:var(--pink2)}
+.btn.green{background:var(--green);color:var(--bg)}
+.btn.green:hover{background:var(--green2)}
+.btn.ghost{background:transparent;color:var(--white);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--white)}
+.btn.sm{padding:8px 12px;font-size:13px;flex:1}
+.more{display:block;margin:14px auto 0}
+
+/* main layout */
+.main{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:24px;margin-top:30px;align-items:start}
+@media(max-width:1020px){.main{grid-template-columns:1fr}.panel{position:static!important}}
+
+/* accordion */
+.sec{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin-bottom:12px}
+.sec.open{border-color:#ff3e8866}
+.sh{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;user-select:none}
+.num{width:34px;height:34px;border-radius:10px;background:var(--pink);color:var(--white);display:grid;place-items:center;font-weight:800;font-family:"Bricolage Grotesque";flex:none}
+.st{flex:1;min-width:0}
+.st h3{font-size:17px;font-weight:800}
+.st small{color:var(--muted);font-size:12.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--white);cursor:pointer;display:grid;place-items:center;flex:none}
+.ib:hover{border-color:var(--white)}
+.ib.locked{background:var(--green);border-color:var(--green);color:var(--bg)}
+.ib svg{width:17px;height:17px}
+.chev{transition:.2s;color:var(--muted)}
+.sec.open .chev{transform:rotate(180deg)}
+.sb{display:none;padding:4px 16px 18px;border-top:1px solid var(--line)}
+.sec.open .sb{display:block}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;margin-top:14px}
+@media(max-width:640px){.fgrid{grid-template-columns:1fr}}
+.full{grid-column:1/-1}
+.fl{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:6px}
+.fl em{font-style:normal;color:var(--muted);font-weight:500;font-size:12px}
+.note{grid-column:1/-1;font-size:13px;color:var(--muted);background:var(--card2);border-left:3px solid var(--green);border-radius:8px;padding:9px 12px}
+.note.kid{border-left-color:var(--pink);color:var(--white)}
+
+/* pick */
+.pick{position:relative}
+.pbtn{width:100%;text-align:left;background:var(--card2);border:1px solid var(--line);color:var(--white);border-radius:12px;padding:11px 38px 11px 14px;cursor:pointer;font-size:14px;position:relative;min-height:44px}
+.pbtn:after{content:"";position:absolute;right:15px;top:50%;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-70%) rotate(45deg)}
+.pbtn.ph{color:var(--muted)}
+.pbtn:hover,.pick.on .pbtn{border-color:var(--green)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#ff3e881f;border:1px solid #ff3e8877;color:var(--white);border-radius:999px;padding:4px 6px 4px 11px;font-size:12.5px;font-weight:600}
+.chip button{background:var(--pink);border:0;color:var(--white);width:18px;height:18px;border-radius:50%;cursor:pointer;font-size:12px;line-height:1;display:grid;place-items:center;padding:0}
+.pop{position:absolute;z-index:30;left:0;right:0;top:calc(100% + 6px);background:#101013;border:1px solid var(--green);border-radius:14px;box-shadow:0 18px 50px #000c;display:none}
+.pick.on .pop{display:block}
+.pop input{width:calc(100% - 20px);margin:10px;background:var(--card2);border:1px solid var(--line);color:var(--white);border-radius:10px;padding:9px 12px;outline:none}
+.opts{max-height:290px;overflow:auto;padding:0 6px 6px}
+.og{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--green2);font-weight:700;padding:10px 8px 4px}
+.opt{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;cursor:pointer;font-size:14px}
+.opt:hover{background:var(--card2)}
+.opt .bx{width:17px;height:17px;border:1.5px solid var(--muted);border-radius:5px;flex:none;display:grid;place-items:center}
+.opt.one .bx{border-radius:50%}
+.opt.sel .bx{background:var(--pink);border-color:var(--pink)}
+.opt.sel .bx:after{content:"";width:5px;height:9px;border:solid var(--white);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.opt.one.sel .bx:after{width:6px;height:6px;border:0;border-radius:50%;background:var(--white);transform:none}
+.opt.dis{opacity:.35;cursor:not-allowed}
+.pfoot{display:flex;gap:6px;padding:8px;border-top:1px solid var(--line)}
+.pfoot button{flex:1;background:var(--card2);border:1px solid var(--line);color:var(--white);border-radius:9px;padding:8px;cursor:pointer;font-weight:600;font-size:13px}
+.pfoot button:hover{border-color:var(--green)}
+.empty{padding:12px;color:var(--muted);font-size:13px}
+.cin{width:100%;margin-top:7px;background:var(--card2);border:1px dashed var(--green);color:var(--white);border-radius:10px;padding:9px 12px;outline:none;display:none}
+.cin.show{display:block}
+.txt{width:100%;background:var(--card2);border:1px solid var(--line);color:var(--white);border-radius:12px;padding:11px 14px;outline:none;font-size:14px}
+.txt:focus{border-color:var(--green)}
+
+/* checkbox grid */
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:8px}
+.cbox{display:flex;align-items:center;gap:10px;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:9px 11px;cursor:pointer;font-size:13.5px;font-weight:600}
+.cbox input{accent-color:var(--pink);width:17px;height:17px;flex:none}
+.cbox.on{border-color:var(--pink)}
+.tog{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--muted);margin-top:8px;cursor:pointer}
+.tog input{accent-color:var(--green);width:16px;height:16px}
+
+/* actions */
+.actions{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:6px 0 30px}
+.actions .row{display:flex;gap:10px;flex-wrap:wrap}
+.actions .btn{flex:1;min-width:150px;padding:14px}
+.actions p{margin:10px 0 0;font-size:12.5px;color:var(--muted)}
+
+/* panel */
+.panel{position:sticky;top:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.ph1{padding:16px 18px;border-bottom:1px solid var(--line);background:linear-gradient(135deg,#ff3e8814,#22c57910)}
+.ph1 h2{font-size:22px;font-weight:800;margin-top:3px}
+.ph1 p{margin:4px 0 0;font-size:12.5px;color:var(--muted)}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:12px}
+.vbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px;margin:0 12px 10px;background:var(--card2);border:1px solid var(--line);border-radius:12px}
+.vbar span{font-size:13px;font-weight:700;margin-right:2px}
+.vn{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--white);font-weight:800;cursor:pointer}
+.vn.on{background:var(--green);border-color:var(--green);color:var(--bg)}
+.vbar .btn{margin-left:auto;padding:9px 12px;font-size:13px}
+.vcard{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:12px}
+.vcard h4{margin:0 0 8px;display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--pink2)}
+.vcard h4 button{background:var(--pink);color:var(--white);border:0;border-radius:8px;padding:6px 10px;font-weight:700;cursor:pointer;font-size:12px}
+.vcard p{margin:0;white-space:pre-wrap}
+.tab{background:var(--card2);border:1px solid var(--line);color:var(--white);border-radius:10px;padding:9px 4px;cursor:pointer;font-weight:700;font-size:12.5px}
+.tab.on{background:var(--pink);border-color:var(--pink)}
+.out{margin:0 12px;background:#0d0d10;border:1px solid var(--line);border-radius:12px;padding:14px;height:430px;overflow:auto;white-space:pre-wrap;font-size:13.5px;line-height:1.6}
+.out .sl{margin-bottom:10px}
+.out .sl b{color:var(--green2);display:block;font-size:12px;text-transform:uppercase;letter-spacing:.1em}
+.pf{display:flex;gap:8px;padding:12px;align-items:center}
+.pf .btn{flex:1}
+.cnt{font-size:12px;color:var(--muted);padding:0 14px 12px}
+.kidtag{display:none;margin:0 12px 8px;font-size:12px;font-weight:700;color:var(--bg);background:var(--green2);border-radius:8px;padding:6px 10px}
+.kidtag.show{display:block}
+
+/* modal */
+.modal{position:fixed;inset:0;background:#000b;display:none;place-items:center;z-index:50;padding:20px}
+.modal.show{display:grid}
+.mbox{background:var(--card);border:1px solid var(--line);border-radius:18px;max-width:560px;width:100%;max-height:85vh;overflow:auto;padding:22px}
+.mbox h3{font-size:24px;font-weight:800}
+.mbox .mrow{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.mbox .mrow b{width:150px;flex:none;color:var(--muted);font-weight:600}
+.mbtns{display:flex;gap:10px;margin-top:16px}
+.mbtns .btn{flex:1}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--green);color:var(--bg);font-weight:700;padding:11px 18px;border-radius:999px;opacity:0;transition:.25s;pointer-events:none;z-index:60}
+.toast.show{opacity:1;transform:translateX(-50%)}
+footer{border-top:1px solid var(--line);margin-top:10px;padding:22px;text-align:center;color:var(--muted);font-size:13px}
+footer b{color:var(--pink2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div>
+      <span class="eyebrow"><i></i>STG · Sivad Tamara Graphics</span>
+      <h1>Big Mouth <span>Studio</span></h1>
+      <p>Build signature Big Mouth characters for any age, any family role, any room and any holiday. Pick a preset or build from scratch, and the prompts update as you go.</p>
+    </div>
+    <div class="howto">
+      <div class="step"><b>1 · Start</b>Tap a preset or open a section</div>
+      <div class="step"><b>2 · Tweak</b>Change what you want, lock what you love</div>
+      <div class="step"><b>3 · Copy</b>Regular, Exaggerated, Alternative or up to 5 Variations</div>
+    </div>
+  </header>
+
+  <section class="block">
+    <div class="block-head">
+      <div><div class="kicker">One tap fills everything</div><h2>Presets</h2></div>
+      <input class="search" id="psearch" placeholder="Search presets…">
+    </div>
+    <div class="filters" id="pfilters"></div>
+    <div class="pgrid" id="pgrid"></div>
+    <button class="btn ghost more" id="pmore">Show all presets</button>
+  </section>
+
+  <div class="main">
+    <div>
+      <div id="secs"></div>
+      <div class="actions">
+        <div class="row">
+          <button class="btn pink" id="bVar">Generate Variations</button>
+          <button class="btn green" id="bSurprise">Surprise Me</button>
+          <button class="btn ghost" id="bFresh">Start Fresh</button>
+        </div>
+        <p><b style="color:var(--white)">Generate Variations</b> makes 1 to 5 variation prompts at once (pick how many in the prompt panel). Each one keeps the story (role, funny moment, location, outfit, props, holiday and phrase) and changes the look in every section that isn't locked: expression, lips, glam, hair, colors, lighting and art style. Theme &amp; Cast and Identity start out locked. <b style="color:var(--white)">Surprise Me</b> picks a random theme and builds a new character that fits it.</p>
+      </div>
+    </div>
+
+    <aside class="panel">
+      <div class="ph1">
+        <div class="kicker">Updates as you pick</div>
+        <h2>Your Prompts</h2>
+        <p>Three versions of your character, plus up to 5 variations.</p>
+      </div>
+      <div class="tabs" id="tabs">
+        <button class="tab on" data-t="reg">Regular</button>
+        <button class="tab" data-t="exa">Exaggerated</button>
+        <button class="tab" data-t="alt">Alternative</button>
+        <button class="tab" data-t="var">Variations</button>
+      </div>
+      <div class="vbar" id="vbar"><span>How many variations?</span>
+        <button class="vn on" data-vn="1">1</button><button class="vn" data-vn="2">2</button><button class="vn" data-vn="3">3</button><button class="vn" data-vn="4">4</button><button class="vn" data-vn="5">5</button>
+        <button class="btn green" id="bNewVar">New Variations</button>
+      </div>
+      <div class="kidtag" id="kidtag">Kid-safe styling is on</div>
+      <div class="out" id="out"></div>
+      <div class="pf">
+        <button class="btn pink" id="bCopy">Copy Prompt</button>
+        <button class="btn ghost" id="bCopyAll">Copy All 3</button>
+      </div>
+      <div class="cnt" id="cnt"></div>
+    </aside>
+  </div>
+</div>
+
+<footer>A <b>Sivad Tamara Graphics (STG)</b> tool · Big Mouth Studio</footer>
+
+<div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============ DATA ============
+   Option tags after "|":  a=adult only  k=kid only  f=women/girls  m=men/boys
+   Role tags: F/M implies gender, K implies kid, S implies senior
+*/
+const COLORS="Baby Pink; Black; Blush; Bright Orange; Burgundy; Champagne; Chocolate Brown; Coral; Cream; Electric Blue; Emerald Green; Forest Green; Fuchsia; Gold; Hot Pink; Ivory; Lavender; Lilac; Lime Green; Mint; Navy; Neon Green; Pastel Pink; Peach; Plum; Purple; Red; Rose Gold; Royal Blue; Sage Green; Silver; Sky Blue; Teal; Turquoise; White; Wine; Yellow; Aqua; Baby Blue; Beige; Bronze; Burnt Orange; Camel; Charcoal; Cobalt; Copper; Crimson; Dusty Rose; Gray; Hunter Green; Indigo; Jade; Khaki; Lemon Yellow; Magenta; Maroon; Mauve; Mustard; Olive; Orchid; Periwinkle; Raspberry; Rust; Sapphire; Scarlet; Seafoam; Tan; Tangerine; Taupe; Terracotta; Tiffany Blue; Violet";
+
+const SECTIONS=[
+{id:"cast",title:"Theme & Cast",hint:"Who it is and what is happening",fields:[
+  {id:"mode",label:"Cast Size",type:"one",keep:1,norand:1,o:"Solo; Duo; Trio; Family / Group (4–6)"},
+  {id:"roles",label:"Character Role",type:"multi",max:6,full:1,g:{
+    "Family":"Grandma|FS; Grandpa|MS; Great-Grandma|FS; Mama|F; Daddy|M; Big Sister|F; Big Brother|M; Baby Girl|FK; Lil Man|MK; Toddler Baby|K; Auntie|F; Uncle|M; Cousin; Godmother|F; Twins; Mother-in-Law|F; Stepdad|M; Newlyweds",
+    "Family Personalities":"Drunk Uncle|aM; Loud Bougie Auntie|aF; Church Mother|FS; Cookout Grill Master|M; Messy Cousin; Spoiled Baby Girl|FK; Know-It-All Big Sister|F; Retired Granddaddy|MS; Nosy Neighbor; Fun Auntie|F; Overprotective Dad|M; Strict Mama|F; Favorite Grandbaby|K",
+    "Work & School":"Teacher; Principal; Assistant Principal; School Counselor; Lunch Lady|F; Coach; Bus Driver; School Nurse; Student; College Student; Graduate; Barber; Hairstylist; Nail Tech; Chef; Nurse; Pastor; Entrepreneur; Boss Lady|F; CEO; Realtor; Lawyer; Influencer; DJ; Content Creator; Makeup Artist; Fitness Coach",
+    "Attitude":"Unbothered Queen|F; Petty Queen|F; Side-Eye Specialist; Too Glam; Boss Mode; Main Character; Drama Queen|F; Smooth Talker|M; Big Spender|a; Hater Repellent; Mr. Fresh|M",
+    "Girlfriends":"Bestie|F; Ride-or-Die Friend|F; Group Chat Admin|F; The Planner Friend|F; The Late Friend|F; The Messy Friend|F; The Mom Friend|F; The Single Friend|F; The Bougie Friend|F; The Funny Friend|F",
+    "Glam & Lifestyle":"Vanity Queen|F; Shopping Diva|F; Brunch Girlie|F; Sneakerhead; Car Enthusiast; Gamer; Homecoming Queen|F; Game Day Fan; Church First Lady|F; Girls Trip Bestie|F; Golf Dad|M; Gym Bro|M"}},
+  {id:"story",label:"Funny Moment",type:"multi",max:2,full:1,rnd:.75,g:{
+    "At Home":"burning something on the stove with smoke everywhere; dancing in the kitchen using a spatula as a mic; caught sneaking a slice of cake from the fridge; asleep in the recliner with the TV remote in hand; guarding the thermostat like it is gold; running late with rollers still in; trying on outfits with clothes piled everywhere; wrapped in a blanket on the couch with snacks; losing a fight with a fitted sheet; hiding the good cookies from the kids",
+    "Family Gatherings":"inspecting the potato salad with deep suspicion; doing the Electric Slide at the reunion; fixing a to-go plate before the food is blessed; telling the same story for the tenth time; dancing at the cookout with a red cup|a; guarding the grill like a bodyguard; spilling the family tea on the phone; slapping down cards at the spades table; side-eyeing the kids running wild",
+    "Out & About":"pulling up in a brand-new ride; strutting with shopping bags on both arms; taking a selfie in the middle of chaos; singing loud while stuck in traffic; fanning at church during a long sermon; arguing with the GPS; locked out of the car with keys visible inside",
+    "Girlfriends":"toasting at brunch with mimosas|a; squeezed together for a group selfie; spilling the tea around the table; crying-laughing at the same joke; showing up in matching outfits; reading the group chat out loud; arguing over who pays the bill; hyping each other up in the mirror",
+    "Glam & Attitude":"admiring the reflection in the vanity mirror; side-eyeing a hater off to the side; doing a hair flip mid-laugh; pointing proudly at the statement text; posing like the camera owes them money",
+    "Celebrations":"blowing out birthday candles; opening presents in matching pajamas; popping a confetti cannon; tossing a graduation cap in the air",
+    "Work & School":"grading a stack of papers with a giant coffee; talking into a walkie-talkie in the hallway; serving a lunch tray with attitude; finishing a fresh lineup at the barber chair"}}
+]},
+{id:"who",title:"Identity",hint:"Gender, age, ethnicity, body",fields:[
+  {id:"gender",label:"Gender",type:"one",keep:1,o:"Female; Male"},
+  {id:"age",label:"Age",type:"one",keep:1,o:"Toddler (2–4); Kid (5–9); Tween (10–12); Teen (13–17); Young Adult (18–25); Adult (26–39); Mature (40–59); Senior (60+)"},
+  {id:"eth",label:"Ethnicity",type:"multi",max:3,g:{
+    "Black":"African; African American; Afro-Caribbean; Afro-Latina/o; Black",
+    "Hispanic / Latina/o":"Colombian; Cuban; Dominican; Hispanic / Latina/o; Mexican; Puerto Rican",
+    "Asian":"Chinese; East Asian; Filipino; Japanese; Korean; South Asian; Southeast Asian; Vietnamese",
+    "More":"Middle Eastern; Mixed / Biracial; Native American; Pacific Islander; White"}},
+  {id:"skin",label:"Skin Tone",type:"multi",max:3,keep:1,o:"Porcelain; Fair; Light Beige; Light Tan; Olive; Golden Tan; Honey; Caramel; Warm Brown; Chestnut; Chocolate; Deep Brown; Rich Espresso; Deep Ebony"},
+  {id:"body",label:"Body Type",type:"multi",max:2,o:"Athletic; Big & Tall|am; Curvy|f; Dad Bod|am; Full-Figured; Hourglass|af; Husky; Pear Shape|af; Petite; Slim; Stocky; Tall & Lean|a; Thick|af"},
+  {id:"prop",label:"Proportions",type:"multi",max:2,o:"Chibi Big-Head; Fashion Doll; Full Stylized Body; Stylized Caricature"}
+]},
+{id:"mouth",title:"The Big Mouth",hint:"Size, expression, lips, teeth, braces",fields:[
+  {id:"msize",label:"Mouth Size",type:"one",keep:1,o:"Big; Bigger; Signature Big Mouth; Maximum Exaggerated"},
+  {id:"expr",label:"Expression",type:"multi",max:2,g:{
+    "Mouth Open":"Belly Laugh; Gasping; Screaming Laugh; Shocked; Singing Loud; Talking Mid-Sentence; Tongue-Out Laugh",
+    "Teeth Showing":"Cheesing Hard; Mischievous Grin; Side-Eye Grin; Smug Grin; Wide Grin",
+    "Lips Closed":"Closed-Lip Smile; Lip Bite; Pouty Lips; Pursed Lips Side-Eye; Sly Closed Smirk; Smirk; Unbothered Closed-Eye Smile|x; Unimpressed Flat Lips"}},
+  {id:"att",label:"Attitude",type:"multi",max:2,rmax:2,o:"Bougie; Boss; Confident; Dramatic; Goofy; Grumpy; Joyful; Mischievous; Petty; Proud; Sassy; Shady; Unbothered; Wholesome"},
+  {id:"lipc",label:"Lip Color",type:"multi",max:3,g:{
+    "Natural":"No Added Color (Natural)",
+    "Reds":"Cherry Red|af; Classic Red|af; Wine|af; Brick Red|af; Ruby|af; Burgundy|af",
+    "Pinks":"Baby Pink|af; Bubblegum Pink|af; Hot Pink|af; Rose|af; Berry|af; Fuchsia|af; Magenta|af; Mauve|af; Neon Pink|af; Raspberry|af",
+    "Nudes & Browns":"Chocolate Brown|af; Nude|af; Toffee|af; Caramel|af; Cinnamon|af; Mocha|af; Peach Nude|af; Rose Brown|af; Brown Liner with Clear Gloss|af",
+    "Bold":"Black|af; Coral|af; Emerald Green|af; Gold|af; Orange|af; Plum|af; Purple|af; Royal Blue|af; Silver|af; Lavender|af; Lime Green|af; Neon Orange|af; Sky Blue|af; Teal|af"}},
+  {id:"lipf",label:"Lip Finish",type:"multi",max:2,o:"Glass Gloss; Glitter|f; Gloss Streaks; High Gloss; Lip Liner Outline|f; Matte; Metallic|af; Ombré|f; Satin; Sparkle Flecks|f; Wet Look"},
+  {id:"teeth",label:"Teeth",type:"multi",max:2,o:"Baby Teeth|k; Bright White Veneers|a; Diamond-Cut Teeth|a; Gap Tooth; Gold Tooth|a; Hollywood Smile; Large Cartoon Teeth; Missing Front Tooth|k; Natural Teeth; Rounded Teeth"},
+  {id:"braces",label:"Braces & Grills",type:"multi",max:2,rnd:.7,g:{
+    "Braces":"Clear Ceramic Braces; Diamond Braces; Gemstone Braces; Gold Braces; Heart Brackets; Neon Braces; Rainbow Braces; Rhinestone Braces; Rose Gold Braces; Silver Braces; Star Brackets",
+    "Grills":"Diamond Grill|ax; Gold Grill|ax; Iced-Out Fronts|ax; Rose Gold Grill|ax; Silver Grill|ax"}},
+  {id:"bands",label:"Band Colors",type:"multi",max:4,rmax:3,rnd:.7,o:"Black; Blue; Glow-in-the-Dark; Gold; Green; Hot Pink|f; Lime; Orange; Pink|f; Purple; Rainbow Mix|f; Red; Teal; White; Yellow; Aqua; Baby Blue; Coral|f; Gold Glitter; Lavender|f; Magenta|f; Mint; Navy; Neon Green; Neon Orange; Neon Yellow; Rose Gold|f; Silver; Turquoise"},
+  {id:"mdet",label:"Smile Details",type:"multi",max:3,rnd:.6,o:"Deep Dimples; Dimples; Glossy Highlight on Lips; Laugh Lines; Rosy Cheeks"}
+]},
+{id:"face",title:"Face & Glam",hint:"Makeup, lashes, freckles, grooming, nails",fields:[
+  {id:"makeup",label:"Makeup",type:"multi",max:2,o:"Drag-Level Glam|af; Editorial Glam|af; Full Glam|af; Natural Beat|af; No Makeup; Soft Glam|af"},
+  {id:"lashes",label:"Lashes",type:"multi",max:2,o:"Dramatic Volume|af; Fluttery|f; Mega Volume|af; Natural; Wispy Mink|af"},
+  {id:"eyes",label:"Eye Makeup",type:"multi",max:2,o:"Colorful Shadow|af; Cut Crease|af; Glitter Lids|af; Rhinestone Gems|af; Shimmer|af; Smoky Eye|af; Winged Liner|af"},
+  {id:"brows",label:"Brows",type:"multi",max:2,o:"Arched; Bold Defined; Bushy; Natural; Snatched Laminated|af; Thick Masculine|m"},
+  {id:"fdet",label:"Face Details",type:"multi",max:4,rnd:.6,o:"Beauty Mark; Designer Sunglasses on Head; Eyebrow Slit; Face Gems|af; Freckles; Glasses; Highlighted Cheekbones|f; Nose Ring|a; Reading Glasses on a Chain|a; Rosy Cheeks"},
+  {id:"groom",label:"Men's Grooming",type:"multi",max:2,o:"Clean Shaven|m; Full Beard|am; Goatee|am; Groomed Beard|am; Mustache|am; Salt & Pepper Beard|am; Sharp Lineup|m; Sideburns|am; Stubble|am"},
+  {id:"nails",label:"Nails",type:"multi",max:2,rnd:.6,o:"Airbrush Art Nails|af; Almond|f; Chrome|af; Coffin|af; Extra-Long Acrylic|af; French Tip|f; Rhinestone Nails|af; Short Natural; Short Square; Stiletto|af"}
+]},
+{id:"hair",title:"Hair",hint:"Style, texture, color, accessories",fields:[
+  {id:"hstyle",label:"Hairstyle",type:"multi",max:2,full:1,g:{
+    "Curls & Waves":"Body Wave|f; Deep Wave|f; Finger Waves|f; Hollywood Waves|f; Long Curls|f; Loose Waves|f; Pin Curls|f; Short Curls; Spiral Curls",
+    "Braids & Twists":"Box Braids; Braided Ponytail|f; Cornrows; Feed-In Braids; Fulani Braids|f; Goddess Braids|f; Knotless Braids|f; Lemonade Braids|f; Passion Twists|f; Senegalese Twists|f; Two-Strand Twists",
+    "Locs":"Butterfly Locs|f; Dreadlocks; Faux Locs|f; Loc Updo; Locs; Starter Locs",
+    "Natural":"Afro; Afro Buns|f; Afro Puffs|f; Bantu Knots|f; Double Puffs|f; Tapered Afro; Twist-Out; Wash and Go",
+    "Updos & Ponytails":"Half Up Half Down|f; High Ponytail|f; Long Ponytail|f; Pineapple Updo|f; Sleek Bun|f; Space Buns|f; Top Knot",
+    "Short & Sleek":"Bob|f; Bone Straight|f; Pixie Cut|f; Silk Press|f; Sleek Bob|f",
+    "Men's Cuts":"360 Waves|m; Bald|m; Buzz Cut|m; Caesar Cut|m; Fade|m; Faux Hawk|m; Flat Top|m; Man Bun|m; Taper Fade|m; Twists with Fade|m",
+    "Seniors":"Curled Wig Set|a; Pressed and Curled|a; Short Silver Curls|a",
+    "Kids":"Beaded Braids|k; Ponytails with Bobbles|k; Pigtails|k; Puffs with Beads|k"}},
+  {id:"htex",label:"Hair Texture",type:"multi",max:2,o:"Afro-Textured; Coily; Curly; Kinky; Pressed; Relaxed; Silky Straight; Wavy"},
+  {id:"hcolor",label:"Hair Color",type:"multi",max:2,o:"Auburn; Burgundy; Cherry Red; Chocolate; Copper; Dark Brown; Electric Blue; Emerald; Ginger; Golden Blonde; Gray|a; Highlights; Honey Blonde; Hot Pink; Jet Black; Lavender; Natural Black; Ombré; Pastel Pink; Platinum Blonde; Purple; Salt & Pepper|a; Silver|a; Skunk Stripe; Teal; Ash Blonde; Blue Black; Bronze; Caramel Highlights; Chestnut; Cinnamon; Copper Ombré; Espresso; Golden Brown; Ice Blonde; Lilac; Mahogany; Mocha; Money Piece Highlights; Neon Green; Orange; Peekaboo Pink; Rose Gold; Strawberry Blonde; Sunset Ombré; Two-Tone; Wine Red"},
+  {id:"hacc",label:"Hair Accessories & Hats",type:"multi",max:3,rnd:.6,g:{
+    "Accessories":"Beads; Bobby Pin Set|f; Bow|x; Hair Cuffs; Headband; Laid Edges; Pearl Pins|f; Rhinestone Clips|f; Silk Scarf|f",
+    "Wraps":"Bonnet; Durag|m; Head Wrap|f; Satin Durag|m",
+    "Hats & Crowns":"Bandana; Baseball Cap; Beanie; Bucket Hat; Church Hat|af; Cowboy Hat; Crown|x; Fitted Cap; Tiara|fx"}}
+]},
+{id:"fashion",title:"Fashion",hint:"Outfit, colors, designers, jewelry, shoes",fields:[
+  {id:"outfit",label:"Outfit Style",type:"multi",max:2,full:1,g:{
+    "Everyday":"Athleisure; Casual Jeans & Tee; Cookout Fit; Denim on Denim; Graphic Tee & Jeans; Loungewear; Tank Top & Basketball Shorts|m; Overalls; Pajamas; Robe & House Shoes; Two-Piece Set",
+    "Street & Sport":"Leather Jacket Fit; Puffer Jacket; Streetwear; Tracksuit; Varsity Jacket; Velour Tracksuit",
+    "Work & School":"Apron & Chef Fit|x; Business Casual; Business Suit; Power Suit; Teacher Cardigan Fit|x; School Uniform|kx; Scrubs|x",
+    "Dressy":"Ball Gown|f; Church Clothes / Sunday Best; Cocktail Dress|af; Glam Sequins; High Fashion Couture; Jumpsuit|f; Tailored Tuxedo|m",
+    "Themed":"Fantasy Couture|x; Holiday Sweater|x; Sorority Chic|af; Fraternity Style|am; Western Wear|x; Winter Coat & Scarf"}},
+  {id:"ccolor",label:"Color Story",type:"multi",max:2,o:"All Black; All White; Black & Gold; Denim Blue; Earth Tones; Emerald & Gold; Holiday Red & Green|x; Match the Lip Color|f; Metallic; Monochrome; Orange & Hot Pink|f; Pastels|f; Pink & Green|f; Purple & Silver; Red & Black; Royal Blue & Silver; Vibrant Rainbow|f; Baby Blue & White; Black & Silver; Black & White; Blush & Gold|f; Burgundy & Gold; Camel & Cream; Champagne & Ivory; Chocolate & Caramel; Coral & Turquoise; Crimson & Cream; Emerald & Black; Forest Green & Gold; Gray & Silver; Hot Pink & Lime|f; Jewel Tones; Lavender & Silver|f; Lilac & White|f; Mint & Peach|f; Navy & Gold; Navy & Red; Neon Brights; Olive & Tan; Orange & Navy; Pink & Black|f; Purple & Gold; Red, Black & Green; Red & White; Rose Gold & Blush|f; Royal Blue & Gold; Sage & Cream; Teal & Gold; Tiffany Blue & White; Wine & Gold; Yellow & Black"},
+  {id:"fabric",label:"Fabric & Texture",type:"multi",max:2,rnd:.6,o:"Chenille; Denim; Faux Fur|f; Knit; Leather; Metallic; Quilted; Rhinestone Trim|f; Satin; Sequins|f; Silk; Velvet"},
+  {id:"designer",label:"Designer Inspiration",type:"multi",max:2,rnd:.5,logo:1,o:"Balenciaga; Bottega Veneta; Burberry; Chanel; Christian Dior; Christian Louboutin; Fendi; Gucci; Hermès; Jordan; Louis Vuitton; Nike; Off-White; Prada; Saint Laurent; Tom Ford; Valentino; Versace"},
+  {id:"jewel",label:"Jewelry",type:"multi",max:3,rmax:2,o:"Anklet|af; Bangles; Big Hoop Earrings|f; Brooch|af; Cuban Link Chain; Diamond Studs; Gold Chains; Iced-Out Watch|a; Nameplate Necklace; Pearl Necklace|f; Pendant Necklace; Stacked Rings; Statement Ring; Tennis Bracelets; Watch"},
+  {id:"shoes",label:"Footwear",type:"multi",max:2,g:{
+    "Heels":"Designer Heels|af; High Heels|af; Platform Heels|af; Red-Bottom Heels|af; Stilettos|af; Strappy Sandals|af",
+    "Sneakers":"Chunky Sneakers; Designer Sneakers; Light-Up Sneakers|k; Retro Basketball Sneakers; Running Shoes",
+    "Boots":"Ankle Boots; Cowboy Boots; Thigh-High Boots|af; Timberland-Style Boots; Winter Boots",
+    "Easy":"Crocs; Fuzzy Slippers; House Slippers; Slides; Socks with Slides",
+    "Dress":"Church Shoes; Dress Shoes; Loafers"}}
+]},
+{id:"scene",title:"Scene & Background",hint:"Rooms, places, backdrops, lighting",fields:[
+  {id:"bgout",label:"Background Type",type:"one",norand:1,keep:1,o:"Full Scene; Transparent Background (PNG / DTF / Sticker); Plain White Background"},
+  {id:"loc",label:"Location",type:"multi",max:2,full:1,g:{
+    "At Home":"Backyard; Bathroom; Bedroom; Den with Recliner; Dining Room; Driveway; Front Porch; Garage; Kid's Bedroom; Kitchen; Laundry Room; Living Room; Vanity Room; Walk-In Closet",
+    "Out & About":"Barbershop; Beach; Beauty Salon; Brunch Spot; Car Wash; Church; City Street; Cookout / BBQ; Family Reunion; Gas Station; Grocery Store; Laundromat; Luxury Boutique; Mall; Nail Salon; Park; Rooftop Lounge|a",
+    "Work & School":"Boardroom; Cafeteria; Classroom; Hospital; Office; Principal's Office; Restaurant Kitchen; School Hallway",
+    "Events":"Birthday Party; Concert; Dance Floor; Graduation; HBCU Homecoming Tailgate; Nightclub|a; Red Carpet; Stadium on Game Day; Wedding Reception",
+    "Studio Backdrops":"Balloon Wall Backdrop; Clean White Backdrop; Flower Wall Backdrop; Glitter Backdrop; Gradient Studio Backdrop; Graffiti Wall Backdrop; Luxury Marble Backdrop; Neon Sign Wall Backdrop; Paint Splash Backdrop; Solid Color Studio Backdrop; Velvet Curtain Backdrop"}},
+  {id:"bgc",label:"Background Colors",type:"multi",max:3,rnd:.5,o:COLORS},
+  {id:"bge",label:"Background Elements",type:"multi",max:4,rmax:2,o:"Balloons; Bokeh Lights; Confetti; Emoji Pops; Flowers; Glitter Dust; Hearts; Light Rays; Money Rain|a; Paint Splashes; Smoke Clouds; Sparkles; Speech Bubble; Stars"},
+  {id:"light",label:"Lighting",type:"multi",max:2,o:"Bright Daylight; Candlelight|x; Golden Hour; Holiday Lights|x; Neon Glow; Night Glam Lights; Studio Lighting; Vanity Bulb Glow"}
+]},
+{id:"props",title:"Props & Rides",hint:"Cars, bikes, food, tech, pets",fields:[
+  {id:"ride",label:"Ride",type:"multi",max:2,rnd:.4,g:{
+    "Cars & Trucks":"Church Van; Classic Cadillac; Grandma's Station Wagon; Lowrider; Luxury Sedan; Old-School Chevy; Pickup Truck; Pink Convertible; Sports Car; SUV",
+    "Two Wheels & More":"Beach Cruiser Bicycle; BMX Bike; Bicycle; Golf Cart; Motorcycle|a; Scooter; Skateboard",
+    "Kids":"Kids' Power Wheels Car|k; Tricycle|k; Wagon|k"}},
+  {id:"props",label:"Props",type:"multi",max:5,rmax:3,full:1,g:{
+    "Kitchen & Food":"Birthday Cake; Burnt Food; Coffee Mug; Cookie Jar; Frying Pan; Hot Wings; Mac and Cheese Pan; Plate of Food; Popcorn; Pot on the Stove; Pound Cake; Red Party Cup|a; Smoking Pan; Spatula; Sweet Potato Pie; Sweet Tea Pitcher; Wooden Spoon",
+    "Beauty":"Curlers; Flat Iron; Hair Bonnet; Hair Dryer; Hand Mirror; Hot Comb; Lip Gloss Tube; Makeup Brushes; Nail Polish; Perfume Bottles",
+    "Fashion":"Clutch; Designer Handbag; Luggage; Shopping Bags; Sunglasses",
+    "Tech":"Camera; Game Controller; Headphones; Laptop; Microphone; Phone; Ring Light",
+    "Boss & Money":"Briefcase; Coffee To-Go; Credit Card; Planner; Stack of Cash|a",
+    "School & Work":"Apple; Backpack; Books; Clipboard; Diploma; Report Card; Ruler; Walkie-Talkie; Whistle",
+    "Party & Brunch":"Brunch Plates; Champagne Flutes|a; Mimosa Glasses|a; Mini Purses; Party Balloons; Sparklers; Tea Cups",
+    "Fun & Family":"Bible; Church Fan; Cooler; Dominoes; Gift Box; Grill Tongs; Lawn Chair; Paper Fan; Spades Cards; TV Remote",
+    "Pets":"Cat; Chihuahua; French Bulldog; Poodle; Small Dog"}},
+  {id:"inter",label:"How They Use It",type:"multi",max:2,o:"Balancing It; Holding It; Hiding It Behind Their Back; Juggling It; Pointing at It; Showing It Off; Spilling It"}
+]},
+{id:"hol",title:"Holiday & Occasion",hint:"Seasons, celebrations, themes",fields:[
+  {id:"holiday",label:"Holiday or Occasion",type:"multi",max:2,rnd:.35,g:{
+    "Winter":"Christmas; Hanukkah; Kwanzaa; MLK Day; New Year's Eve",
+    "Spring":"Black History Month; Easter; Graduation; Mother's Day; Prom; Valentine's Day; Women's History Month",
+    "Summer":"Back to School; Family Reunion; Father's Day; Fourth of July; Juneteenth",
+    "Fall":"Game Day; HBCU Homecoming; Halloween; Homecoming; Thanksgiving",
+    "Celebrations":"Anniversary; Baby Shower; Birthday; Girls Trip; Pastor Appreciation; Retirement; Teacher Appreciation; Wedding"}},
+  {id:"touch",label:"Holiday Touches",type:"multi",max:3,o:"Holiday Accessory (hat, headband, scarf); Holiday Outfit Twist; Matching Family Outfits; Seasonal Food; Themed Balloons; Themed Decorations; Twinkle Lights; Wrapped Gifts"}
+]},
+{id:"style",title:"Phrase, Style & Product",hint:"Text, lettering, art style, size",fields:[
+  {id:"tmode",label:"Text Layout",type:"one",keep:1,norand:1,full:1,o:"Character + Text Together; Character Only (No Text); Character with Open Space for My Own Text; Text Only (No Character)"},
+  {id:"phrase",label:"Statement Phrase",type:"phrase",full:1},
+  {id:"letter",label:"Lettering Material",type:"multi",max:2,o:"Balloon Letters; Bold Serif; Candy Glaze; Chenille Patch; Chrome; Diamond Encrusted; Drip Paint; Glitter; Glossy 3D; Gold Foil; Graffiti; Leopard Print; Magazine Cutout; Marble; Neon Tube; Pearl Encrusted; Quilted Leather; Rhinestone; Script Signature; Varsity; Velvet"},
+  {id:"place",label:"Text Placement",type:"one",keep:1,norand:1,o:"Above the Character; Below the Character; Left of the Character; Right of the Character; Behind the Character; Bottom Banner; Speech Bubble"},
+  {id:"render",label:"Art & Render Style",type:"checks",full:1,max:5,rmax:2,o:"Airbrushed; Big Mouth Kid Cartoon|x; Comic; Editorial; Exaggerated Big Mouth Caricature; Fashion Doll; Glossy 3D; High Gloss 3D Cartoon; Hyper 3D; Luxury Urban; Oversized Mouth Art; Pop Art; Premium T-Shirt Illustration; Signature Exaggerated; Urban Street Illustration; 3D Cartoon Realism; Hyperreal 3D Render; Chibi Caricature; Die-Cut Sticker Art; Collectible Vinyl Toy 3D; Claymation 3D|x; Retro 90s Cartoon|x; Graffiti Mural Art; Neon Pop Art|x; Oil Paint Caricature|x; Watercolor Caricature|x; Soft Plush Kids 3D|x"},
+  {id:"finish",label:"Render Finish",type:"multi",max:4,rmax:3,full:1,o:"Cinematic Lighting; Clean Bold Outlines; Commercial Print Quality; Crisp 8K Detail; Dimensional Studio Lighting; Glass-Like Shine; High Gloss; Hyper Detailed; Rich Textures; Shallow Depth of Field; Soft Glow; Vibrant Colors"},
+  {id:"pose",label:"Pose",type:"multi",max:2,o:"Arms Crossed; Dancing; Hand on Hip; Hands on Cheeks; Laughing Doubled Over; Leaning Back; Pointing; Selfie Pose; Sitting in a Chair; Walking Toward Camera"},
+  {id:"frame",label:"Framing",type:"one",keep:1,o:"Full Body (head to toe); Three-Quarter Body|x; Waist-Up|x; Close-Up Portrait|x"},
+  {id:"product",label:"Product Type",type:"multi",max:3,norand:1,o:"Digital Clipart; Greeting Card; Hoodie Print; Mug Wrap; Phone Wallpaper; Poster / Wall Art; Social Media Post; Sticker; Sublimation Print; T-Shirt / DTF Print; Tote Bag; Tumbler Wrap"},
+  {id:"ratio",label:"Aspect Ratio",type:"one",norand:1,keep:1,o:"1:1 Square; 4:5 Portrait; 3:4 Portrait; 2:3 Tall; 9:16 Tall; 5:4 Landscape; 4:3 Landscape; 3:2 Landscape; 16:9 Wide"},
+]}
+];
+
+const PHRASES={
+ "Sassy":"Petty, But Make It Pretty.; I Woke Up Like This. Sorry.; Not Today. Maybe Not Tomorrow Either.; My Attitude Has an Attitude.; Respectfully, No.; I Am the Plot Twist.; Too Fine to Fuss.",
+ "Funny":"Smoke Alarm Says Dinner's Ready.; Who Let Me Cook?; Not Drunk. Just Festive.|a; Plate First, Questions Later.; I Didn't Cook, But I Came to Eat.; Don't Touch My Thermostat.; Who Made the Potato Salad?; I Came for the Plates.; Retail Is My Cardio.; Running on Coffee and Chaos.; Lil But Loud.",
+ "Classy":"Grace Looks Good on Me.; Polished. Poised. Paid.; Elegance Never Raises Its Voice.; Quiet Luxury, Loud Smile.; Classy With a Little Sass.",
+ "Affirmation":"Built It Myself.; My Smile Is My Superpower.; Growing, Glowing, Going.; I Am My Own Glow-Up.; Soft Heart, Strong Mind.; Joy Is My Default.",
+ "Family":"Same Family. Same Mouth.; Grandma Said Eat.; Cookout Certified.; Raised Right, Fed Well.; The Loud One in the Family.",
+ "Holiday":"Merry & Messy.; Homecoming Is My Holiday.; Free & Fabulous.; Thankful, Full & Fabulous.; It's My Birthday. Act Accordingly.",
+ "Girlfriends":"Brunch Is Our Love Language.; Outside With the Girls.; Passports Ready. Drama Not Invited.; The Group Chat Never Sleeps.; Still Fine. Still Friends.; Real Ones Only.; My Friends Are My Therapy.",
+ "Kids":"Brace Face & Proud.; Big Smile, Bigger Dreams.; Recess Royalty.; Smartest Smile in Class."
+};
+
+const PRESETS=[
+ {n:"Grandmama's Kitchen",t:["Family","Seniors","Funny","Women"],d:"Grandma, smoke on the stove, and that face when the alarm goes off.",v:{roles:["Grandma"],gender:["Female"],age:["Senior (60+)"],eth:["African American"],skin:["Chocolate"],body:["Full-Figured"],msize:["Signature Big Mouth"],expr:["Shocked"],att:["Dramatic"],lipc:["Wine"],lipf:["Satin"],teeth:["Natural Teeth"],mdet:["Laugh Lines","Rosy Cheeks"],fdet:["Reading Glasses on a Chain"],hstyle:["Short Silver Curls"],hcolor:["Silver"],outfit:["Robe & House Shoes"],ccolor:["Pastels"],shoes:["House Slippers"],loc:["Kitchen"],bge:["Smoke Clouds","Sparkles"],light:["Bright Daylight"],props:["Smoking Pan","Wooden Spoon","Burnt Food"],inter:["Holding It"],story:["burning something on the stove with smoke everywhere"],phrase:"Smoke Alarm Says Dinner's Ready.",letter:["Glossy 3D"],place:["Above the Character"],render:["High Gloss 3D Cartoon","Exaggerated Big Mouth Caricature"],frame:["Full Body (head to toe)"],ratio:["4:5 Portrait"]}},
+ {n:"Uncle at the Cookout",t:["Family","Men","Funny"],d:"Socks with slides, cup in the air, doing moves nobody asked for.",v:{roles:["Drunk Uncle"],gender:["Male"],age:["Mature (40–59)"],eth:["Black"],skin:["Deep Brown"],body:["Dad Bod"],msize:["Maximum Exaggerated"],expr:["Tongue-Out Laugh"],att:["Goofy","Proud"],lipc:["No Added Color (Natural)"],teeth:["Gold Tooth"],groom:["Salt & Pepper Beard"],hstyle:["Fade"],hacc:["Fitted Cap"],outfit:["Tank Top & Basketball Shorts"],ccolor:["Black & Gold"],shoes:["Socks with Slides"],jewel:["Gold Chains","Watch"],loc:["Cookout / BBQ"],bge:["Smoke Clouds","Confetti"],light:["Golden Hour"],props:["Red Party Cup","Grill Tongs","Cooler"],story:["dancing at the cookout with a red cup","guarding the grill like a bodyguard"],pose:["Dancing"],phrase:"Not Drunk. Just Festive.",letter:["Graffiti","Gold Foil"],render:["High Gloss 3D Cartoon","Exaggerated Big Mouth Caricature"],frame:["Full Body (head to toe)"]}},
+ {n:"Loud Bougie Auntie",t:["Family","Women","Glam","Attitude"],d:"Designer everything, opinions about everything, at brunch.",v:{roles:["Loud Bougie Auntie"],gender:["Female"],age:["Mature (40–59)"],eth:["African American"],skin:["Caramel"],body:["Curvy"],expr:["Side-Eye Grin"],att:["Bougie","Shady"],lipc:["Classic Red"],lipf:["High Gloss"],teeth:["Bright White Veneers"],makeup:["Full Glam"],lashes:["Dramatic Volume"],nails:["Coffin"],hstyle:["Hollywood Waves"],hcolor:["Honey Blonde"],outfit:["High Fashion Couture"],ccolor:["Black & Gold"],designer:["Chanel"],jewel:["Pearl Necklace","Tennis Bracelets"],shoes:["Red-Bottom Heels"],loc:["Brunch Spot"],light:["Golden Hour"],props:["Designer Handbag","Sunglasses"],phrase:"Quiet Luxury, Loud Smile.",letter:["Gold Foil","Script Signature"],render:["Luxury Urban","Glossy 3D"],frame:["Full Body (head to toe)"]}},
+ {n:"Granddaddy's Recliner",t:["Family","Seniors","Men","Funny"],d:"Remote in hand, thermostat guarded, nap loading.",v:{roles:["Retired Granddaddy"],gender:["Male"],age:["Senior (60+)"],eth:["Black"],skin:["Rich Espresso"],expr:["Smug Grin"],att:["Grumpy","Proud"],lipc:["No Added Color (Natural)"],teeth:["Gap Tooth"],groom:["Salt & Pepper Beard"],fdet:["Glasses"],hstyle:["Bald"],outfit:["Loungewear"],ccolor:["Earth Tones"],shoes:["House Slippers"],loc:["Den with Recliner"],light:["Bright Daylight"],props:["TV Remote"],story:["guarding the thermostat like it is gold"],pose:["Sitting in a Chair"],phrase:"Don't Touch My Thermostat.",letter:["Bold Serif"],render:["High Gloss 3D Cartoon"],frame:["Full Body (head to toe)"]}},
+ {n:"Family Reunion Squad",t:["Family","Funny"],d:"Grandma to the baby, all in matching shirts, all big mouths.",v:{mode:["Family / Group (4–6)"],roles:["Grandma","Grandpa","Mama","Daddy","Baby Girl","Cousin"],eth:["African American"],skin:["Caramel","Chocolate","Deep Ebony"],expr:["Belly Laugh"],att:["Joyful"],outfit:["Graphic Tee & Jeans"],ccolor:["Vibrant Rainbow"],loc:["Family Reunion"],bge:["Balloons","Confetti"],light:["Golden Hour"],touch:["Matching Family Outfits"],holiday:["Family Reunion"],story:["doing the Electric Slide at the reunion"],render:["High Gloss 3D Cartoon","Premium T-Shirt Illustration"],frame:["Full Body (head to toe)"],ratio:["16:9 Wide"]}},
+ {n:"Church Mother",t:["Seniors","Women","Family"],d:"Sunday best, big hat, fan going, saved and sassy.",v:{roles:["Church Mother"],gender:["Female"],age:["Senior (60+)"],eth:["African American"],skin:["Warm Brown"],expr:["Wide Grin"],att:["Wholesome","Sassy"],lipc:["Plum"],lipf:["Satin"],makeup:["Soft Glam"],hstyle:["Pressed and Curled"],hcolor:["Silver"],hacc:["Church Hat"],outfit:["Church Clothes / Sunday Best"],ccolor:["Purple & Silver"],jewel:["Brooch","Pearl Necklace"],shoes:["Church Shoes"],loc:["Church"],light:["Bright Daylight"],props:["Church Fan","Bible"],story:["fanning at church during a long sermon"],render:["Glossy 3D","Editorial"],frame:["Full Body (head to toe)"]}},
+ {n:"Vanity Queen",t:["Women","Glam"],d:"Bulb mirror, sequins head to toe, full glam, rhinestone braces.",v:{roles:["Vanity Queen"],gender:["Female"],age:["Young Adult (18–25)"],eth:["Black"],skin:["Caramel"],body:["Curvy"],msize:["Signature Big Mouth"],expr:["Belly Laugh"],att:["Confident"],lipc:["Hot Pink"],lipf:["Glass Gloss"],teeth:["Bright White Veneers"],braces:["Rhinestone Braces"],bands:["Pink","Green"],makeup:["Full Glam"],lashes:["Mega Volume"],nails:["Stiletto"],hstyle:["Long Curls"],hcolor:["Jet Black"],hacc:["Rhinestone Clips"],outfit:["Glam Sequins"],ccolor:["Match the Lip Color"],fabric:["Sequins"],jewel:["Tennis Bracelets","Diamond Studs"],shoes:["Platform Heels"],loc:["Vanity Room"],bge:["Sparkles"],light:["Vanity Bulb Glow"],props:["Perfume Bottles"],story:["admiring the reflection in the vanity mirror"],pose:["Sitting in a Chair"],phrase:"Classy With a Little Sass.",letter:["Glossy 3D","Chrome"],render:["High Gloss 3D Cartoon","Signature Exaggerated"],frame:["Full Body (head to toe)"],ratio:["9:16 Tall"]}},
+ {n:"Shopping Diva",t:["Women","Glam","Funny"],d:"Bags on both arms and zero regrets.",v:{roles:["Shopping Diva"],gender:["Female"],age:["Adult (26–39)"],eth:["Afro-Latina/o"],skin:["Honey"],expr:["Cheesing Hard"],att:["Bougie"],lipc:["Coral"],lipf:["High Gloss"],makeup:["Soft Glam"],lashes:["Wispy Mink"],hstyle:["High Ponytail"],outfit:["Two-Piece Set"],ccolor:["Orange & Hot Pink"],designer:["Fendi"],shoes:["Designer Heels"],loc:["Luxury Boutique"],light:["Studio Lighting"],props:["Shopping Bags","Credit Card"],story:["strutting with shopping bags on both arms"],pose:["Walking Toward Camera"],render:["Glossy 3D","Fashion Doll"],frame:["Full Body (head to toe)"]}},
+ {n:"Petty Queen",t:["Women","Attitude"],d:"Smiling, but she saw what you did.",v:{roles:["Petty Queen"],gender:["Female"],age:["Adult (26–39)"],eth:["Black"],skin:["Deep Brown"],expr:["Side-Eye Grin"],att:["Petty","Shady"],lipc:["Cherry Red"],lipf:["Wet Look"],makeup:["Full Glam"],lashes:["Dramatic Volume"],nails:["Coffin"],hstyle:["Knotless Braids"],outfit:["Streetwear"],ccolor:["Red & Black"],fabric:["Leather"],jewel:["Big Hoop Earrings"],shoes:["Designer Sneakers"],loc:["Graffiti Wall Backdrop"],bge:["Paint Splashes"],story:["side-eyeing a hater off to the side"],pose:["Arms Crossed"],render:["Urban Street Illustration","Glossy 3D"],frame:["Full Body (head to toe)"]}},
+ {n:"Boss Mode",t:["Women","Work","Attitude"],d:"Power suit, laptop, coffee, closing deals.",v:{roles:["Boss Lady"],gender:["Female"],age:["Adult (26–39)"],eth:["African American"],skin:["Chestnut"],expr:["Smirk"],att:["Boss","Confident"],lipc:["Nude"],lipf:["Satin"],makeup:["Soft Glam"],hstyle:["Silk Press"],outfit:["Power Suit"],ccolor:["All White"],jewel:["Watch","Diamond Studs"],shoes:["Designer Heels"],loc:["Boardroom"],light:["Studio Lighting"],props:["Laptop","Coffee To-Go"],phrase:"Built It Myself.",letter:["Gold Foil","Bold Serif"],render:["Editorial","Glossy 3D"],frame:["Full Body (head to toe)"]}},
+ {n:"Barbershop Fresh",t:["Men","Work"],d:"Fresh lineup, clippers buzzing, shop talk loud.",v:{roles:["Barber"],gender:["Male"],age:["Adult (26–39)"],eth:["Black"],skin:["Deep Ebony"],body:["Athletic"],expr:["Wide Grin"],att:["Confident"],lipc:["No Added Color (Natural)"],teeth:["Hollywood Smile"],groom:["Groomed Beard","Sharp Lineup"],brows:["Thick Masculine"],hstyle:["360 Waves"],outfit:["Streetwear"],ccolor:["Black & Gold"],jewel:["Cuban Link Chain"],shoes:["Retro Basketball Sneakers"],loc:["Barbershop"],light:["Studio Lighting"],story:["finishing a fresh lineup at the barber chair"],phrase:"Fresh Cut. Fresh Start.",letter:["Chrome"],render:["High Gloss 3D Cartoon","Urban Street Illustration"],frame:["Full Body (head to toe)"]}},
+ {n:"Sneakerhead",t:["Men","Attitude"],d:"Laced up, city backdrop, kicks front and center.",v:{roles:["Sneakerhead"],gender:["Male"],age:["Young Adult (18–25)"],eth:["Puerto Rican"],skin:["Golden Tan"],body:["Tall & Lean"],expr:["Cheesing Hard"],att:["Confident"],lipc:["No Added Color (Natural)"],braces:["Silver Braces"],bands:["Black","Red"],groom:["Sharp Lineup"],hstyle:["Taper Fade"],outfit:["Streetwear"],ccolor:["Red & Black"],designer:["Jordan"],shoes:["Retro Basketball Sneakers"],loc:["City Street"],bge:["Paint Splashes"],pose:["Leaning Back"],render:["Urban Street Illustration","Premium T-Shirt Illustration"],frame:["Full Body (head to toe)"]}},
+ {n:"Grill Master Daddy",t:["Men","Family","Funny"],d:"Apron on, tongs up, nobody touches his grill.",v:{roles:["Cookout Grill Master","Daddy"],gender:["Male"],age:["Mature (40–59)"],eth:["African American"],skin:["Chocolate"],body:["Big & Tall"],expr:["Belly Laugh"],att:["Proud"],lipc:["No Added Color (Natural)"],groom:["Full Beard"],hstyle:["Caesar Cut"],outfit:["Apron & Chef Fit"],ccolor:["Red & Black"],shoes:["Slides"],loc:["Backyard"],bge:["Smoke Clouds"],light:["Golden Hour"],props:["Grill Tongs","Hot Wings"],story:["guarding the grill like a bodyguard"],holiday:["Father's Day"],phrase:"Cookout Certified.",letter:["Bold Serif"],render:["High Gloss 3D Cartoon"],frame:["Full Body (head to toe)"]}},
+ {n:"Smooth & Suited",t:["Men","Glam"],d:"Tailored suit, classic ride, smile for days.",v:{roles:["Smooth Talker"],gender:["Male"],age:["Adult (26–39)"],eth:["Black"],skin:["Warm Brown"],expr:["Smirk"],att:["Confident"],lipc:["No Added Color (Natural)"],teeth:["Hollywood Smile"],groom:["Goatee"],hstyle:["360 Waves"],outfit:["Business Suit"],ccolor:["Royal Blue & Silver"],designer:["Tom Ford"],jewel:["Watch"],shoes:["Loafers"],ride:["Classic Cadillac"],loc:["City Street"],light:["Night Glam Lights"],pose:["Leaning Back"],render:["Luxury Urban","Editorial"],frame:["Full Body (head to toe)"]}},
+ {n:"Braces Club",t:["Kids","Women"],d:"Colorful braces, backpack, first-day-of-school energy.",v:{roles:["Student"],gender:["Female"],age:["Kid (5–9)"],eth:["Black"],skin:["Caramel"],expr:["Cheesing Hard"],att:["Joyful"],lipc:["No Added Color (Natural)"],braces:["Heart Brackets"],bands:["Pink","Purple","Teal"],mdet:["Dimples"],makeup:["No Makeup"],fdet:["Freckles"],hstyle:["Ponytails with Bobbles"],outfit:["School Uniform"],shoes:["Light-Up Sneakers"],loc:["School Hallway"],props:["Backpack","Books"],holiday:["Back to School"],phrase:"Brace Face & Proud.",letter:["Varsity"],render:["Big Mouth Kid Cartoon","High Gloss 3D Cartoon"],frame:["Full Body (head to toe)"]}},
+ {n:"Lil Man, Big Mouth",t:["Kids","Men"],d:"Small kid, loud laugh, bike skid marks.",v:{roles:["Lil Man"],gender:["Male"],age:["Kid (5–9)"],eth:["Mexican"],skin:["Golden Tan"],expr:["Screaming Laugh"],att:["Mischievous"],lipc:["No Added Color (Natural)"],teeth:["Missing Front Tooth"],fdet:["Freckles"],hstyle:["Short Curls"],outfit:["Graphic Tee & Jeans"],shoes:["Chunky Sneakers"],ride:["BMX Bike"],loc:["Park"],light:["Bright Daylight"],render:["Big Mouth Kid Cartoon"],frame:["Full Body (head to toe)"]}},
+ {n:"Birthday Toddler",t:["Kids","Holiday"],d:"Cake everywhere, the happiest mess.",v:{roles:["Toddler Baby"],gender:["Female"],age:["Toddler (2–4)"],eth:["Mixed / Biracial"],skin:["Honey"],expr:["Belly Laugh"],att:["Joyful"],lipc:["No Added Color (Natural)"],teeth:["Baby Teeth"],mdet:["Deep Dimples","Rosy Cheeks"],hstyle:["Afro Puffs"],outfit:["Two-Piece Set"],ccolor:["Pastels"],loc:["Birthday Party"],bge:["Balloons","Confetti"],props:["Birthday Cake"],holiday:["Birthday"],story:["blowing out birthday candles"],render:["Big Mouth Kid Cartoon"],frame:["Full Body (head to toe)"]}},
+ {n:"Teacher Mode",t:["Work","Women"],d:"Cardigan, giant coffee, a stack of papers to grade.",v:{roles:["Teacher"],gender:["Female"],age:["Adult (26–39)"],eth:["African American"],skin:["Chestnut"],expr:["Wide Grin"],att:["Joyful"],lipc:["Rose"],lipf:["High Gloss"],makeup:["Natural Beat"],fdet:["Glasses"],hstyle:["Two-Strand Twists"],outfit:["Teacher Cardigan Fit"],ccolor:["Pink & Green"],shoes:["Loafers"],loc:["Classroom"],props:["Coffee Mug","Apple","Books"],story:["grading a stack of papers with a giant coffee"],phrase:"Running on Coffee and Chaos.",letter:["Chenille Patch"],render:["High Gloss 3D Cartoon","Premium T-Shirt Illustration"],frame:["Full Body (head to toe)"]}},
+ {n:"Principal on Duty",t:["Work"],d:"Walkie-talkie, hallway patrol, all business.",v:{roles:["Principal"],age:["Mature (40–59)"],eth:["Black"],skin:["Deep Brown"],expr:["Talking Mid-Sentence"],att:["Boss"],outfit:["Business Suit"],ccolor:["Emerald & Gold"],shoes:["Dress Shoes"],loc:["School Hallway"],props:["Walkie-Talkie","Clipboard"],story:["talking into a walkie-talkie in the hallway"],render:["High Gloss 3D Cartoon"],frame:["Full Body (head to toe)"]}},
+ {n:"Lunch Lady Legend",t:["Work","Women","Funny"],d:"Hairnet, ladle, and zero patience for line cutters.",v:{roles:["Lunch Lady"],gender:["Female"],age:["Mature (40–59)"],eth:["Hispanic / Latina/o"],skin:["Olive"],expr:["Side-Eye Grin"],att:["Sassy"],lipc:["Classic Red"],outfit:["Apron & Chef Fit"],shoes:["Running Shoes"],loc:["Cafeteria"],props:["Plate of Food"],story:["serving a lunch tray with attitude"],phrase:"Respectfully, No.",letter:["Bold Serif"],render:["High Gloss 3D Cartoon","Comic"],frame:["Full Body (head to toe)"]}},
+ {n:"Christmas Morning",t:["Holiday","Family","Funny"],d:"Matching pajamas, wrapping paper everywhere.",v:{mode:["Family / Group (4–6)"],roles:["Mama","Daddy","Big Sister","Lil Man"],eth:["African American"],skin:["Caramel","Chocolate"],expr:["Belly Laugh"],att:["Joyful"],outfit:["Pajamas"],ccolor:["Holiday Red & Green"],loc:["Living Room"],light:["Holiday Lights"],props:["Gift Box"],holiday:["Christmas"],touch:["Matching Family Outfits","Twinkle Lights","Wrapped Gifts"],story:["opening presents in matching pajamas"],phrase:"Merry & Messy.",letter:["Glitter","Candy Glaze"],render:["High Gloss 3D Cartoon"],frame:["Full Body (head to toe)"],ratio:["16:9 Wide"]}},
+ {n:"Homecoming Tailgate",t:["Holiday","Women","Glam"],d:"Game day fit, school colors, tailgate going up.",v:{roles:["Game Day Fan"],gender:["Female"],age:["Adult (26–39)"],eth:["Black"],skin:["Warm Brown"],expr:["Screaming Laugh"],att:["Proud"],lipc:["Classic Red"],lipf:["High Gloss"],makeup:["Full Glam"],hstyle:["Body Wave"],outfit:["Varsity Jacket"],fabric:["Chenille"],jewel:["Big Hoop Earrings"],shoes:["Designer Sneakers"],loc:["HBCU Homecoming Tailgate"],bge:["Confetti"],holiday:["HBCU Homecoming"],phrase:"Homecoming Is My Holiday.",letter:["Varsity","Chenille Patch"],render:["High Gloss 3D Cartoon","Premium T-Shirt Illustration"],frame:["Full Body (head to toe)"]}},
+ {n:"Juneteenth Joy",t:["Holiday","Family"],d:"Red, black and green, cookout spread, freedom energy.",v:{roles:["Fun Auntie"],gender:["Female"],age:["Mature (40–59)"],eth:["African American"],skin:["Rich Espresso"],expr:["Wide Grin"],att:["Proud","Joyful"],lipc:["Wine"],hstyle:["Locs"],hacc:["Head Wrap"],outfit:["Two-Piece Set"],ccolor:["Red & Black"],loc:["Cookout / BBQ"],bge:["Confetti"],holiday:["Juneteenth"],touch:["Themed Decorations","Seasonal Food"],phrase:"Free & Fabulous.",letter:["Glossy 3D"],render:["High Gloss 3D Cartoon","Pop Art"],frame:["Full Body (head to toe)"]}},
+ {n:"Brunch Besties",t:["Girlfriends","Women","Glam"],d:"Three friends, one table, bottomless mimosas and louder laughs.",v:{mode:["Trio"],roles:["Bestie","The Bougie Friend","The Funny Friend"],eth:["African American","Afro-Latina/o"],skin:["Caramel","Chocolate","Honey"],expr:["Belly Laugh","Side-Eye Grin"],att:["Joyful","Sassy"],lipc:["Classic Red","Nude","Berry"],lipf:["High Gloss"],makeup:["Soft Glam"],outfit:["Two-Piece Set"],ccolor:["Champagne & Ivory"],jewel:["Big Hoop Earrings","Tennis Bracelets"],shoes:["Strappy Sandals"],loc:["Brunch Spot"],light:["Golden Hour"],props:["Mimosa Glasses","Brunch Plates"],story:["toasting at brunch with mimosas"],phrase:"Brunch Is Our Love Language.",letter:["Script Signature","Gold Foil"],render:["High Gloss 3D Cartoon","Luxury Urban"]}},
+ {n:"Girls' Night Out",t:["Girlfriends","Women","Glam"],d:"Four friends in sequins, rooftop lights and a group selfie.",v:{mode:["Family / Group (4–6)"],roles:["Ride-or-Die Friend","The Single Friend","The Planner Friend","The Late Friend"],eth:["Black","Puerto Rican","Filipino"],skin:["Deep Ebony","Warm Brown","Golden Tan"],expr:["Screaming Laugh","Cheesing Hard"],att:["Confident"],lipc:["Cherry Red","Hot Pink","Plum"],lipf:["Glass Gloss"],makeup:["Full Glam"],lashes:["Mega Volume"],outfit:["Glam Sequins"],ccolor:["Black & Gold"],fabric:["Sequins"],shoes:["Stilettos"],loc:["Rooftop Lounge"],bge:["Bokeh Lights","Sparkles"],light:["Night Glam Lights"],props:["Phone","Mini Purses"],story:["squeezed together for a group selfie"],pose:["Selfie Pose"],phrase:"Outside With the Girls.",letter:["Glossy 3D","Chrome"],render:["High Gloss 3D Cartoon","Glossy 3D"]}},
+ {n:"Spilling the Tea",t:["Girlfriends","Women","Funny"],d:"Two besties on the couch in bonnets, phones out, mouths dropped.",v:{mode:["Duo"],roles:["Bestie","The Messy Friend"],eth:["African American"],skin:["Chestnut","Deep Brown"],expr:["Gasping","Pursed Lips Side-Eye"],att:["Shady","Dramatic"],lipc:["Toffee","Mauve"],outfit:["Pajamas"],ccolor:["Lavender & Silver"],hacc:["Bonnet"],shoes:["Fuzzy Slippers"],loc:["Living Room"],light:["Bright Daylight"],props:["Phone","Popcorn","Tea Cups"],story:["spilling the tea around the table"],render:["High Gloss 3D Cartoon","Exaggerated Big Mouth Caricature"]}},
+ {n:"Girls Trip Crew",t:["Girlfriends","Women","Holiday"],d:"Luggage, shades, matching sets and no drama allowed.",v:{mode:["Family / Group (4–6)"],roles:["The Planner Friend","Bestie","The Funny Friend","The Bougie Friend"],eth:["Black","Dominican","Mixed / Biracial"],skin:["Caramel","Rich Espresso","Honey"],expr:["Wide Grin","Belly Laugh"],att:["Joyful"],lipc:["Coral","Peach Nude","Classic Red"],lipf:["Glass Gloss"],outfit:["Two-Piece Set"],ccolor:["Coral & Turquoise"],shoes:["Slides"],loc:["Beach"],light:["Golden Hour"],props:["Luggage","Sunglasses"],holiday:["Girls Trip"],touch:["Matching Family Outfits"],phrase:"Passports Ready. Drama Not Invited.",letter:["Script Signature"],render:["Glossy 3D","Fashion Doll"],ratio:["16:9 Wide"]}},
+ {n:"Group Chat Admins",t:["Girlfriends","Women","Funny"],d:"Three friends reading the group chat out loud like it's breaking news.",v:{mode:["Trio"],roles:["Group Chat Admin","The Messy Friend","The Mom Friend"],eth:["African American","Mexican"],skin:["Warm Brown","Olive","Deep Ebony"],expr:["Shocked","Smirk","Talking Mid-Sentence"],att:["Dramatic","Petty"],lipc:["Berry","Nude","Wine"],outfit:["Loungewear"],ccolor:["Pink & Black"],loc:["Living Room"],props:["Phone"],story:["reading the group chat out loud"],phrase:"The Group Chat Never Sleeps.",letter:["Glossy 3D"],render:["High Gloss 3D Cartoon","Comic"]}},
+ {n:"Golden Girlfriends",t:["Girlfriends","Women","Seniors","Funny"],d:"Lifelong friends at the spades table, talking trash in their Sunday best.",v:{mode:["Trio"],roles:["Bestie","The Funny Friend","Church Mother"],age:["Senior (60+)"],eth:["African American"],skin:["Chocolate","Caramel","Deep Brown"],expr:["Cheesing Hard","Sly Closed Smirk","Belly Laugh"],att:["Sassy","Wholesome"],lipc:["Wine","Plum","Rose"],outfit:["Church Clothes / Sunday Best"],ccolor:["Purple & Gold"],hacc:["Church Hat"],jewel:["Pearl Necklace","Brooch"],loc:["Dining Room"],props:["Spades Cards","Tea Cups"],story:["slapping down cards at the spades table"],phrase:"Still Fine. Still Friends.",letter:["Script Signature","Pearl Encrusted"],render:["High Gloss 3D Cartoon","Editorial"]}},
+ {n:"Birthday Girls",t:["Girlfriends","Women","Holiday","Glam"],d:"The whole squad in matching colors, balloons up, cake out.",v:{mode:["Family / Group (4–6)"],roles:["Bestie","Ride-or-Die Friend","The Single Friend","The Funny Friend","The Late Friend"],eth:["Black","Afro-Caribbean","Puerto Rican"],skin:["Caramel","Deep Ebony","Golden Tan"],expr:["Screaming Laugh","Wide Grin"],att:["Joyful"],lipc:["Hot Pink","Fuchsia","Classic Red"],lipf:["High Gloss"],makeup:["Full Glam"],outfit:["Cocktail Dress"],ccolor:["Rose Gold & Blush"],shoes:["Platform Heels"],loc:["Birthday Party"],bge:["Balloons","Confetti"],props:["Birthday Cake","Sparklers"],holiday:["Birthday"],touch:["Matching Family Outfits"],story:["hyping each other up in the mirror"],render:["High Gloss 3D Cartoon","Glossy 3D"]}},
+ {n:"Girls Trip Bestie",t:["Women","Glam"],d:"Luggage packed, shades on, beach bound.",v:{roles:["Girls Trip Bestie"],gender:["Female"],age:["Adult (26–39)"],eth:["Filipino"],skin:["Golden Tan"],expr:["Wide Grin"],att:["Joyful"],lipc:["Coral"],lipf:["Glass Gloss"],makeup:["Soft Glam"],hstyle:["Loose Waves"],outfit:["Two-Piece Set"],ccolor:["Pastels"],shoes:["Strappy Sandals"],loc:["Beach"],light:["Golden Hour"],props:["Luggage","Sunglasses"],holiday:["Girls Trip"],render:["Glossy 3D","Fashion Doll"],frame:["Full Body (head to toe)"]}}
+];
+const PFILTERS=["All","Girlfriends","Women","Men","Kids","Seniors","Family","Glam","Attitude","Work","Holiday","Funny"];
+
+/* ============ BUILD INDEX ============ */
+const KIDAGES=["Toddler (2–4)","Kid (5–9)","Tween (10–12)","Teen (13–17)"];
+const F={}, FSEC={};
+function parseList(s,group){return s.split(";").map(x=>x.trim()).filter(Boolean).map(x=>{const [label,t=""]=x.split("|");return{label:label.trim(),t,group}})}
+SECTIONS.forEach(sec=>sec.fields.forEach(f=>{
+  F[f.id]=f;FSEC[f.id]=sec.id;
+  if(f.g){f.opts=[];for(const k in f.g){let l=parseList(f.g[k],k);if(!f.keep)l.sort((a,b)=>a.label.localeCompare(b.label));f.opts.push(...l);}}
+  else if(f.o){f.opts=parseList(f.o,"");if(!f.keep)f.opts.sort((a,b)=>a.label.localeCompare(b.label));}
+}));
+const PHR=[];for(const k in PHRASES)parseList(PHRASES[k],k).forEach(o=>PHR.push(o));
+/* Themed quote pools: each variation gets a new quote that fits the scene */
+const THEMES=[
+ {l:"Cookout",roles:["Drunk Uncle","Cookout Grill Master","Uncle","Daddy"],loc:["Cookout / BBQ","Backyard","Family Reunion"],story:/cookout|grill|red cup|spades|plate/,hol:["Juneteenth","Family Reunion","Fourth of July","Father's Day"],
+  p:"Plate First, Questions Later.; Not Drunk. Just Festive.|a; I Didn't Cook, But I Came to Eat.; Don't Touch the Grill.; Who Invited the Potato Salad?; Two Plates and a To-Go Box.; The Grill Has a Waiting List.; Cookout Certified.; I Ain't Leaving Till the Music Stops."},
+ {l:"Kitchen",loc:["Kitchen","Restaurant Kitchen","Dining Room"],story:/stove|cake|fridge|cookies|kitchen/,props:["Smoking Pan","Burnt Food","Pot on the Stove","Frying Pan","Spatula"],
+  p:"Smoke Alarm Says Dinner's Ready.; Who Let Me Cook?; Seasoned With Love and a Little Smoke.; It's Not Burnt, It's Blackened.; Kitchen Closed. Chef Is Tired.; I Cook, You Clean.; Taste Test Approved."},
+ {l:"Grandparents",roles:["Grandma","Grandpa","Great-Grandma","Retired Granddaddy","Church Mother"],senior:1,
+  p:"Grandma Said Eat.; Don't Touch My Thermostat.; I Been Grown.; Old School, Still Cool.; Senior Discount, Premium Attitude.; Back in My Day, We Had Manners.; Still Fine After All These Years.; Retired and Unbothered."},
+ {l:"Church",roles:["Church Mother","Pastor","Church First Lady"],loc:["Church"],story:/church|sermon/,props:["Church Fan","Bible"],
+  p:"Grace Looks Good on Me.; Blessed and Well Dressed.; Saved, But Still Sassy.; Prayed Up and Dressed Up.; Front Pew Energy.; Sunday Best, Every Day."},
+ {l:"School",roles:["Teacher","Principal","Assistant Principal","School Counselor","Lunch Lady","Coach","Bus Driver","School Nurse","Student"],loc:["Classroom","School Hallway","Cafeteria","Principal's Office"],hol:["Back to School","Teacher Appreciation"],
+  p:"Running on Coffee and Chaos.; I Teach. What's Your Superpower?; Hallway Patrol Is Undefeated.; Don't Make Me Call Your Mama.; Respectfully, No.; Coffee First, Lesson Plans Second.; Excellence Is the Assignment.; Recess Is for Students, Not Me."},
+ {l:"Salon & Barber",roles:["Barber","Hairstylist","Nail Tech","Makeup Artist"],loc:["Barbershop","Beauty Salon","Nail Salon"],
+  p:"Fresh Cut. Fresh Start.; Booked and Busy.; Your Edges Called. I Answered.; Lineup Sharp, Mouth Sharper.; No Appointment, No Miracle.; I Fix Hair, Not Attitudes."},
+ {l:"Boss",roles:["Boss Lady","CEO","Entrepreneur","Realtor","Lawyer","Boss Mode"],loc:["Office","Boardroom"],props:["Laptop","Briefcase","Planner"],
+  p:"Built It Myself.; Polished. Poised. Paid.; Booked, Busy and Blessed.; My Calendar Is Full and So Is My Account.; Boss Moves Only.; I Don't Chase, I Close."},
+ {l:"Glam",roles:["Vanity Queen","Too Glam","Makeup Artist","Homecoming Queen"],loc:["Vanity Room","Walk-In Closet","Red Carpet"],story:/mirror|vanity|hair flip/,
+  p:"Classy With a Little Sass.; Mirror, Mirror, I Already Know.; Lashes On, Problems Off.; Glam Is My Cardio.; Main Character Lighting.; Fully Beat, Fully Booked."},
+ {l:"Shopping",roles:["Shopping Diva","Big Spender"],loc:["Mall","Luxury Boutique"],props:["Shopping Bags","Credit Card","Designer Handbag"],story:/shopping/,
+  p:"Retail Is My Cardio.; Add to Cart Is My Love Language.; My Card Needs a Nap.; Treat Yourself, Then Treat Yourself Again.; Bag Secured.; Sale Rack Royalty."},
+ {l:"Attitude",roles:["Petty Queen","Side-Eye Specialist","Unbothered Queen","Hater Repellent","Main Character","Drama Queen","Loud Bougie Auntie","Messy Cousin","Nosy Neighbor"],story:/side-eye|hater|tea/,
+  p:"Petty, But Make It Pretty.; My Attitude Has an Attitude.; Not Today. Maybe Not Tomorrow Either.; I Am the Plot Twist.; Respectfully, No.; I Heard What You Said.; Mind Your Business, Respectfully."},
+ {l:"Girlfriends",roles:["Bestie","Ride-or-Die Friend","Group Chat Admin","The Planner Friend","The Late Friend","The Messy Friend","The Mom Friend","The Single Friend","The Bougie Friend","The Funny Friend","Girls Trip Bestie","Brunch Girlie"],loc:["Brunch Spot","Rooftop Lounge"],hol:["Girls Trip"],
+  p:"Brunch Is Our Love Language.; Outside With the Girls.; Passports Ready. Drama Not Invited.; The Group Chat Never Sleeps.; Still Fine. Still Friends.; Real Ones Only.; My Friends Are My Therapy.; Same Crew, Different City.; We Don't Gossip, We Discuss."},
+ {l:"Fresh Fellas",roles:["Smooth Talker","Mr. Fresh","Sneakerhead","Car Enthusiast","Gym Bro","Golf Dad"],ride:1,
+  p:"Too Smooth to Stress.; Laced Up and Locked In.; Fresh Is a Lifestyle.; Clean Kicks, Clear Mind.; Pulling Up Different.; Built Different, Dressed Better."},
+ {l:"Home & Lounge",loc:["Living Room","Den with Recliner","Bedroom","Front Porch","Laundry Room"],story:/recliner|couch|blanket|fitted sheet|thermostat|rollers/,
+  p:"Do Not Disturb. Nap in Progress.; Home Is My Happy Place.; Pajamas Are a Lifestyle.; I Came, I Saw, I Took a Nap.; Remote Control, Life Control.; Running Late Is My Cardio."},
+ {l:"Kids",kid:1,p:"Brace Face & Proud.; Big Smile, Bigger Dreams.; Recess Royalty.; Smartest Smile in Class.; Lil But Loud.; Snack Time Is My Time.; Mama Said I'm Cool."},
+ {l:"Birthday",hol:["Birthday"],loc:["Birthday Party"],story:/birthday|candles/,p:"It's My Birthday. Act Accordingly.; Make a Wish, Make It Big.; Cake First, Calories Later.; Another Year, Still Fine.; Birthday Behavior Only.; Leveling Up Today."},
+ {l:"Christmas",hol:["Christmas"],p:"Merry & Messy.; Sleigh All Day.; Naughty List Survivor.; All I Want Is More Plates.; Jingle All the Way to the Food.; Ho Ho Hold My Plate."},
+ {l:"New Year",hol:["New Year's Eve"],p:"New Year, Same Fabulous.; Cheers to Me.; Resolutions Pending.; Popping Bottles and Problems.|a"},
+ {l:"Thanksgiving",hol:["Thanksgiving"],p:"Thankful, Full & Fabulous.; Pass the Mac and Cheese.; Stretchy Pants Season.; Grateful and Greedy."},
+ {l:"Homecoming",hol:["HBCU Homecoming","Homecoming","Game Day"],loc:["HBCU Homecoming Tailgate","Stadium on Game Day"],p:"Homecoming Is My Holiday.; Tailgate Certified.; Alumni and Still Lit.; Band Got Me Hype.; Game Day, Glam Day."},
+ {l:"Juneteenth",hol:["Juneteenth"],p:"Free & Fabulous.; Freedom Looks Good on Me.; Celebrate the Culture.; Rooted, Proud and Free."},
+ {l:"Love",hol:["Valentine's Day","Anniversary","Wedding"],p:"Loved Out Loud.; Big Mouth, Bigger Heart.; Mine, All Mine.; Love Looks Good on Us."},
+ {l:"Mom & Dad",hol:["Mother's Day","Father's Day"],roles:["Mama","Daddy","Strict Mama","Overprotective Dad"],p:"Because I Said So.; Ask Your Mama.; Dad Jokes Loading.; Raised Right, Fed Well.; Mama Knows Best.; I'm Not Yelling, I'm Parenting."},
+ {l:"Graduation",hol:["Graduation","Prom"],loc:["Graduation"],roles:["Graduate","College Student"],p:"Degree Secured.; Tassel Was Worth the Hassle.; Smart and Booked.; Class Dismissed, Forever."},
+ {l:"Halloween",hol:["Halloween"],p:"Here for the Candy.; Boo, I'm Busy.; Spooky but Cute."},
+ {l:"Retirement",hol:["Retirement"],p:"Retired. Ask Somebody Else.; Clocked Out for Good.; No Alarms, No Meetings."}
+];
+THEMES.forEach(t=>{t.list=parseList(t.p,t.l);t.list.forEach(o=>{if(!PHR.some(x=>x.label===o.label))PHR.push(o)});});
+function themeHits(){
+  const roles=val("roles"),loc=val("loc"),hol=val("holiday"),props=val("props"),story=val("story").join(" "),kid=isKid(),senior=has("age","Senior (60+)");
+  return THEMES.filter(t=>(t.roles||[]).some(r=>roles.includes(r))||(t.loc||[]).some(x=>loc.includes(x))||(t.hol||[]).some(x=>hol.includes(x))||(t.props||[]).some(x=>props.includes(x))||(t.story&&t.story.test(story))||(t.kid&&kid)||(t.senior&&senior)||(t.ride&&val("ride").length));
+}
+const FIT={
+ "Cookout":"Cookout Fit; Tank Top & Basketball Shorts; Graphic Tee & Jeans; Two-Piece Set; Athleisure; Denim on Denim; Tracksuit; Casual Jeans & Tee",
+ "Kitchen":"Robe & House Shoes; Loungewear; Pajamas; Casual Jeans & Tee; Two-Piece Set",
+ "Grandparents":"Church Clothes / Sunday Best; Velour Tracksuit; Two-Piece Set; Casual Jeans & Tee; Robe & House Shoes; Business Casual",
+ "Church":"Church Clothes / Sunday Best; Business Suit; Two-Piece Set",
+ "School":"Teacher Cardigan Fit; Business Casual; Athleisure; Varsity Jacket; Two-Piece Set",
+ "Salon & Barber":"Streetwear; Athleisure; Two-Piece Set; Graphic Tee & Jeans",
+ "Boss":"Power Suit; Business Suit; Business Casual; Jumpsuit",
+ "Glam":"Glam Sequins; High Fashion Couture; Cocktail Dress; Jumpsuit; Two-Piece Set; Ball Gown",
+ "Shopping":"Two-Piece Set; High Fashion Couture; Streetwear; Leather Jacket Fit; Denim on Denim",
+ "Attitude":"Streetwear; Leather Jacket Fit; Two-Piece Set; Denim on Denim; Glam Sequins",
+ "Girlfriends":"Two-Piece Set; Glam Sequins; Cocktail Dress; Jumpsuit; Denim on Denim; Athleisure",
+ "Fresh Fellas":"Streetwear; Tracksuit; Varsity Jacket; Leather Jacket Fit; Business Suit; Tailored Tuxedo; Puffer Jacket",
+ "Home & Lounge":"Loungewear; Pajamas; Robe & House Shoes; Athleisure",
+ "Kids":"Graphic Tee & Jeans; Overalls; Athleisure; Two-Piece Set; Varsity Jacket; Puffer Jacket",
+ "Birthday":"Glam Sequins; Two-Piece Set; Cocktail Dress; Jumpsuit; Streetwear",
+ "Christmas":"Holiday Sweater; Pajamas; Winter Coat & Scarf; Velour Tracksuit",
+ "Thanksgiving":"Two-Piece Set; Casual Jeans & Tee; Church Clothes / Sunday Best; Knit",
+ "Homecoming":"Varsity Jacket; Streetwear; Two-Piece Set; Denim on Denim",
+ "Juneteenth":"Two-Piece Set; Graphic Tee & Jeans; Cookout Fit",
+ "Love":"Cocktail Dress; Tailored Tuxedo; Jumpsuit; Business Suit",
+ "Graduation":"Business Casual; Cocktail Dress; Business Suit; Two-Piece Set"};
+const LOCFIT={"Cookout":"Backyard; Cookout / BBQ; Family Reunion; Park; Front Porch","Grandparents":"Front Porch; Living Room; Den with Recliner; Church; Dining Room; Backyard","Church":"Church","School":"Classroom; School Hallway; Cafeteria; Principal's Office","Salon & Barber":"Barbershop; Beauty Salon; Nail Salon","Boss":"Office; Boardroom; City Street; Rooftop Lounge","Glam":"Vanity Room; Walk-In Closet; Red Carpet; Luxury Boutique","Shopping":"Mall; Luxury Boutique; City Street","Attitude":"City Street; Graffiti Wall Backdrop; Rooftop Lounge; Brunch Spot","Girlfriends":"Brunch Spot; Rooftop Lounge; Beach; Living Room; Mall","Fresh Fellas":"City Street; Car Wash; Rooftop Lounge; Park; Driveway; Graffiti Wall Backdrop","Home & Lounge":"Living Room; Den with Recliner; Bedroom; Front Porch","Kids":"Park; Kid's Bedroom; Classroom; Backyard; School Hallway","Birthday":"Birthday Party; Balloon Wall Backdrop; Living Room","Christmas":"Living Room; Kitchen","Homecoming":"HBCU Homecoming Tailgate; Stadium on Game Day","Juneteenth":"Cookout / BBQ; Park; Backyard","Love":"Red Carpet; Rooftop Lounge; Wedding Reception","Graduation":"Graduation"};
+const LOUNGE=["Robe & House Shoes","Pajamas","Loungewear"],DRESSY=["Glam Sequins","High Fashion Couture","Cocktail Dress","Ball Gown","Jumpsuit","Church Clothes / Sunday Best","Business Suit","Power Suit","Tailored Tuxedo"];
+function fitOutfit(){
+  const hits=themeHits(),names=new Set(hits.flatMap(t=>FIT[t.l]?FIT[t.l].split("; "):[]));
+  let pool=F.outfit.opts.filter(o=>allowed("outfit",o)&&(names.size?names.has(o.label):["Everyday","Street & Sport"].includes(o.group)));
+  const prev=val("outfit")[0];const p2=pool.filter(o=>o.label!==prev);if(p2.length)pool=p2;
+  if(pool.length)st.outfit=[rand(pool).label];
+  const of=val("outfit")[0]||"",men=gender()==="Male";
+  let sh;
+  if(LOUNGE.includes(of))sh=["House Slippers","Fuzzy Slippers","Slides","Socks with Slides"];
+  else if(DRESSY.includes(of))sh=men?["Dress Shoes","Loafers","Church Shoes"]:["High Heels","Stilettos","Platform Heels","Designer Heels","Red-Bottom Heels","Strappy Sandals"];
+  else sh=F.shoes.opts.filter(o=>["Sneakers","Boots","Easy"].includes(o.group)&&!["House Slippers","Fuzzy Slippers"].includes(o.label)).map(o=>o.label);
+  sh=sh.filter(l=>{const o=F.shoes.opts.find(x=>x.label===l);return o&&allowed("shoes",o)&&!o.t.includes("x")});
+  if(sh.length)st.shoes=[rand(sh)];
+}
+function themedPhrases(){
+  const kid=isKid();
+  const hits=themeHits();
+  let pool=(hits.length?hits:THEMES.filter(t=>["Attitude","Home & Lounge"].includes(t.l))).flatMap(t=>t.list);
+  if(kid){const ok=["Kids","Birthday","Christmas","Halloween","Thanksgiving","Juneteenth","Love"];pool=THEMES.filter(t=>t.l==="Kids"||(ok.includes(t.l)&&hits.includes(t))).flatMap(t=>t.list).filter(o=>!o.t.includes("a"));}
+  return pool.map(o=>o.label);
+}
+
+
+/* ============ STATE ============ */
+let st={}, cu={}, locks={}, logos=false, openSec="cast", tab="reg", pfilter="All", pshowAll=false;
+function fresh(){st={};cu={};logos=false;locks={cast:true,who:true};}
+fresh();
+const val=id=>st[id]||[];
+const has=(id,v)=>val(id).includes(v);
+
+/* context filters */
+function roleTags(){return val("roles").map(r=>{const o=F.roles.opts.find(x=>x.label===r);return o?o.t:""}).join("");}
+function isGroup(){const m=val("mode")[0];return !!m&&m!=="Solo";}
+function gender(){const g=val("gender")[0];if(g)return g;const t=roleTags();if(!isGroup()){if(t.includes("F")&&!t.includes("M"))return"Female";if(t.includes("M")&&!t.includes("F"))return"Male";}return"";}
+function isKid(){if(isGroup())return false;const a=val("age")[0];if(a)return KIDAGES.includes(a);return roleTags().includes("K");}
+function allowed(fid,o){
+  if(F[fid].id==="roles")return !(o.t.includes("a")&&isKid());
+  if(isGroup())return true;
+  const t=o.t,kid=isKid(),g=gender();
+  if(t.includes("a")&&kid)return false;
+  if(t.includes("k")&&!kid)return false;
+  if(t.includes("f")&&g==="Male")return false;
+  if(t.includes("m")&&g==="Female")return false;
+  return true;
+}
+function prune(){
+  for(const id in st){const f=F[id];if(!f||!f.opts)continue;st[id]=st[id].filter(v=>{const o=f.opts.find(x=>x.label===v);return !o||allowed(id,o)});}
+}
+
+/* ============ RENDER SECTIONS ============ */
+const $=s=>document.querySelector(s);
+const ICON={
+ dice:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg>',
+ lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>',
+ unlock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 017.5-2"/></svg>',
+ chev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" width="18" height="18"><path d="M6 9l6 6 6-6"/></svg>'
+};
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+
+function buildSections(){
+  $("#secs").innerHTML=SECTIONS.map((s,i)=>`
+  <div class="sec" id="sec-${s.id}">
+    <div class="sh" data-open="${s.id}">
+      <div class="num">${i+1}</div>
+      <div class="st"><h3>${s.title}</h3><small id="sum-${s.id}">${s.hint}</small></div>
+      <button class="ib" data-dice="${s.id}" title="Surprise this section">${ICON.dice}</button>
+      <button class="ib" data-lock="${s.id}" title="Lock this section">${ICON.unlock}</button>
+      <span class="chev">${ICON.chev}</span>
+    </div>
+    <div class="sb"><div class="fgrid">
+      ${s.id==="who"?'<div class="note kid" id="kidnote" style="display:none">Kid-safe styling is on. Makeup, long nails, grills, heels, adult props and adult-only roles are hidden, and outfits stay age-appropriate.</div>':""}
+      ${s.id==="style"?'<div class="note">Text Layout: put the text with the character, leave it off, leave open space to add your own text later, or make the text by itself. Text Placement sets where it goes. For a transparent text-only design, set Background Type in section 7 to Transparent.</div>':""}
+      ${s.id==="cast"?'<div class="note">Solo builds one character. Duo, Trio and Family let you pick several roles, and every character gets their own face.</div>':""}
+      ${s.fields.map(fieldHTML).join("")}
+    </div></div>
+  </div>`).join("");
+}
+function fieldHTML(f){
+  const full=f.full?" full":"";
+  if(f.type==="checks")return `<div class="${full}"><div class="fl">${f.label}<em>check up to ${f.max}</em></div><div class="cgrid" id="cg-${f.id}"></div><input class="txt" id="cc-${f.id}" data-cc="${f.id}" style="margin-top:8px" placeholder="Custom: type your own ${f.label.toLowerCase()}"></div>`;
+  if(f.type==="phrase")return `<div class="${full}"><div class="fl">${f.label}<em>leave blank for no text</em></div>
+    <input class="txt" id="phraseIn" placeholder="Type your own phrase, or pick one below">
+    <div class="pick" data-f="phraseBank" style="margin-top:8px"><button class="pbtn ph" type="button">Phrase ideas by tone…</button><div class="pop"><input placeholder="Search phrases…"><div class="opts"></div><div class="pfoot"><button data-act="surprise">Surprise Me</button></div></div></div></div>`;
+  const lim=f.type==="multi"?`<em>up to ${f.max}</em>`:"";
+  return `<div class="${full}"><div class="fl">${f.label}${lim}</div>
+   <div class="pick" data-f="${f.id}">
+    <button class="pbtn" type="button"></button>
+    <div class="pop"><input placeholder="Type to search…"><div class="opts"></div>
+      <div class="pfoot"><button data-act="custom">Custom…</button><button data-act="surprise">Surprise Me</button><button data-act="clear">Clear</button></div></div>
+    <div class="chips"></div>
+    <input class="cin" placeholder="Type your own ${f.label.toLowerCase()}">
+   </div>
+   ${f.logo?'<label class="tog"><input type="checkbox" id="logoTog"> Allow visible designer logos (off = "inspired by" styling, no logos)</label>':""}
+  </div>`;
+}
+
+function renderField(id){
+  const f=F[id];
+  if(f.type==="checks"){
+    const box=document.getElementById("cg-"+id);
+    const ci=document.getElementById("cc-"+id);if(ci&&document.activeElement!==ci)ci.value=cu[id]||"";
+    box.innerHTML=f.opts.map(o=>`<label class="cbox ${has(id,o.label)?"on":""}"><input type="checkbox" data-chk="${id}" value="${esc(o.label)}" ${has(id,o.label)?"checked":""}>${o.label}</label>`).join("");
+    return;
+  }
+  if(f.type==="phrase"){const i=$("#phraseIn");if(document.activeElement!==i)i.value=st.phraseText||"";return;}
+  const el=document.querySelector(`.pick[data-f="${id}"]`);if(!el)return;
+  const v=val(id),btn=el.querySelector(".pbtn"),cin=el.querySelector(".cin");
+  if(f.type==="one"){
+    const lbl=v[0]||cu[id];btn.textContent=lbl||"Choose…";btn.classList.toggle("ph",!lbl);
+    el.querySelector(".chips").innerHTML="";
+  }else{
+    const n=v.length+(cu[id]?1:0);
+    btn.textContent=n?`${f.label} — ${n} selected`:`Choose ${f.label.toLowerCase()}…`;btn.classList.toggle("ph",!n);
+    el.querySelector(".chips").innerHTML=v.map(x=>`<span class="chip">${esc(x)}<button data-rm="${id}" data-v="${esc(x)}">×</button></span>`).join("");
+  }
+  if(cu[id]!==undefined){cin.classList.add("show");if(document.activeElement!==cin)cin.value=cu[id];}else{cin.classList.remove("show");cin.value="";}
+}
+
+function renderOpts(pick,q=""){
+  const id=pick.dataset.f,box=pick.querySelector(".opts");q=q.toLowerCase();
+  if(id==="phraseBank"){
+    let h="",last=null;PHR.filter(o=>o.label.toLowerCase().includes(q)).forEach(o=>{if(o.group!==last){h+=`<div class="og">${o.group}</div>`;last=o.group;}h+=`<div class="opt one ${st.phraseText===o.label?"sel":""}" data-o="${esc(o.label)}"><span class="bx"></span>${o.label}</div>`});
+    box.innerHTML=h||'<div class="empty">No matches</div>';return;
+  }
+  const f=F[id],v=val(id),full=f.type==="multi"&&v.length>=f.max;
+  let h="",last=null;
+  f.opts.filter(o=>allowed(id,o)&&o.label.toLowerCase().includes(q)).forEach(o=>{
+    if(o.group&&o.group!==last){h+=`<div class="og">${o.group}</div>`;last=o.group;}
+    const sel=v.includes(o.label);
+    h+=`<div class="opt ${f.type==="one"?"one":""} ${sel?"sel":""} ${full&&!sel?"dis":""}" data-o="${esc(o.label)}"><span class="bx"></span>${o.label}</div>`;
+  });
+  box.innerHTML=h||'<div class="empty">No matches</div>';
+}
+
+function renderAll(){
+  prune();
+  Object.keys(F).forEach(renderField);
+  SECTIONS.forEach(s=>{
+    const n=s.fields.reduce((a,f)=>a+(f.type==="phrase"?(st.phraseText?1:0):val(f.id).length+(cu[f.id]?1:0)),0);
+    const picks=s.fields.flatMap(f=>f.type==="phrase"?(st.phraseText?[st.phraseText]:[]):val(f.id)).slice(0,4);
+    $("#sum-"+s.id).textContent=n?`${n} picked · ${picks.join(", ")}${n>4?"…":""}`:s.hint;
+    const L=document.querySelector(`[data-lock="${s.id}"]`);L.classList.toggle("locked",!!locks[s.id]);L.innerHTML=locks[s.id]?ICON.lock:ICON.unlock;L.title=locks[s.id]?"Locked: Variation won't change this section":"Unlocked: Variation can change this section";
+    document.getElementById("sec-"+s.id).classList.toggle("open",openSec===s.id);
+  });
+  const kid=isKid();$("#kidnote").style.display=kid?"block":"none";$("#kidtag").classList.toggle("show",kid);
+  const lt=$("#logoTog");if(lt)lt.checked=logos;
+  renderOut();
+}
+
+/* ============ PROMPTS ============ */
+const L=a=>{a=a.filter(Boolean);if(!a.length)return"";if(a.length===1)return a[0];return a.slice(0,-1).join(", ")+" and "+a[a.length-1]};
+const g=id=>{const a=val(id).slice();if(cu[id])a.push(cu[id]);return a};
+const lo=a=>a.map(x=>Object.values(cu).includes(x)?x:x.toLowerCase().replace(/\b3d\b/g,"3D").replace(/\bhbcu\b/g,"HBCU").replace(/\bdtf\b/g,"DTF").replace(/\bmlk\b/g,"MLK").replace(/\bsunday\b/g,"Sunday").replace(/\bhollywood\b/g,"Hollywood").replace("cookout / bbq","backyard cookout"));
+const an=w=>/^[aeiou]/i.test(w)?"an":"a";
+const AGEW={"Toddler (2–4)":"toddler","Kid (5–9)":"little","Tween (10–12)":"tween","Teen (13–17)":"teenage","Young Adult (18–25)":"young adult","Adult (26–39)":"adult","Mature (40–59)":"mature","Senior (60+)":"senior"};
+const MOUTH={
+ "Big":"a huge mouth that stretches across most of the face width, with very thick, puffy lips",
+ "Bigger":"an enormous mouth that stretches nearly ear to ear, wider than the cheeks, with ultra-thick, puffy lips",
+ "Signature Big Mouth":"an enormous, exaggerated mouth that stretches ear to ear, wider than the cheeks, filling the entire lower half of the face from just under the nose to the chin, with gigantic, ultra-thick, puffy, sculpted lips",
+ "Maximum Exaggerated":"a wildly exaggerated mouth that stretches past the cheeks from ear to ear and takes over the whole lower two-thirds of the face, with colossal, ultra-thick, puffy, sculpted lips"};
+const DNA="SIGNATURE BIG MOUTH STYLE (the most important part of this image): the mouth is the star of the character and the first thing you see. It is drawn horizontally wide, never small and never normal-sized, whether it is open or closed. The whole lower face is blown up: an oversized jaw, chin and cheeks, with the mouth stretching past the sides of the face. The face has a small button nose, big expressive eyes and full, round cheeks. The head is an oversized caricature head on a smaller stylized body.";
+function dna(){const f=val("lipf"),matte=f.includes("Matte")||f.includes("Satin");const shut=val("expr").some(e=>/Closed-Eye/.test(e));return DNA+(shut?"":" The eyes are open, big and expressive, with the irises and pupils clearly visible, never closed, squinted shut or hidden by the smile.")+(matte?"":" The huge lips have a mirror-like high-gloss shine with bright highlights.");}
+const EXPR={
+ "Belly Laugh":["open","a giant ear-to-ear belly laugh, the huge mouth stretched wide open in a crescent, eyes open and sparkling"],
+ "Gasping":["open","a gasp, the huge mouth stretched wide open horizontally in a giant D shape that still spans ear to ear"],
+ "Screaming Laugh":["open","a screaming laugh, the huge mouth stretched wide open ear to ear, tongue visible, eyes wide open"],
+ "Shocked":["open","shock, the huge mouth dropped wide open horizontally in a giant D shape that still spans ear to ear, eyes wide"],
+ "Singing Loud":["open","singing loud, the huge mouth stretched wide open ear to ear"],
+ "Talking Mid-Sentence":["open","talking mid-sentence, the huge mouth open ear to ear"],
+ "Tongue-Out Laugh":["open","a giant ear-to-ear laugh with the tongue playfully out and the eyes open"],
+ "Cheesing Hard":["teeth","cheesing hard, a giant ear-to-ear grin with the teeth together in a full bright row, eyes open and bright"],
+ "Mischievous Grin":["teeth","a mischievous giant ear-to-ear grin with teeth showing and eyebrows raised"],
+ "Side-Eye Grin":["teeth","eyes cut to the side with a giant, knowing ear-to-ear grin, teeth showing"],
+ "Smug Grin":["teeth","a smug giant ear-to-ear grin with confident, half-lidded but open eyes"],
+ "Wide Grin":["teeth","a giant, wide ear-to-ear grin with the teeth showing"],
+ "Closed-Lip Smile":["closed","a giant closed-lip smile stretched ear to ear, the huge lips pressed together, eyes open and bright"],
+ "Lip Bite":["closed","biting the huge bottom lip with a playful look"],
+ "Pouty Lips":["closed","huge pouty lips pushed out, giving attitude"],
+ "Pursed Lips Side-Eye":["closed","the huge lips pursed tight to one side while the eyes cut sideways, throwing shade"],
+ "Sly Closed Smirk":["closed","a sly closed-mouth smirk, the huge lips pulled up on one side"],
+ "Smirk":["closed","a giant lopsided smirk with the huge lips closed, one corner pulled high"],
+ "Unbothered Closed-Eye Smile":["closed","eyes closed in a peaceful, unbothered giant closed-lip smile"],
+ "Unimpressed Flat Lips":["closed","unimpressed, the huge lips pressed into a long flat line, one eyebrow raised"]};
+const exprType=()=>{const e=val("expr")[0];return e&&EXPR[e]?EXPR[e][0]:(cu.expr?"custom":"teeth");};
+
+const SIZEUP={"Big":"Bigger","Bigger":"Signature Big Mouth","Signature Big Mouth":"Maximum Exaggerated","Maximum Exaggerated":"Maximum Exaggerated"};
+
+function subject(){
+  const rtg=val("roles").map(r=>{const o=F.roles.opts.find(x=>x.label===r);return o?o.t:""});
+  const gx=gender()||(rtg.length&&rtg.every(t=>t.includes("F"))?"Female":""),lat=gx==="Female"?"Latina":"Latino";
+  const roles=g("roles"),eth=g("eth").map(e=>e==="Hispanic / Latina/o"?lat:e==="Afro-Latina/o"?"Afro-"+lat:e==="Mixed / Biracial"?"biracial":e),skin=g("skin");
+  if(isGroup()){
+    const m=val("mode")[0],word=m==="Duo"?"duo":m==="Trio"?"trio":"family group";
+    let s=`a ${word} of Big Mouth characters${roles.length?": "+L(roles.map(r=>"the "+r.replace(/^The /,""))):""}`;
+    const rt=val("roles").map(r=>{const o=F.roles.opts.find(x=>x.label===r);return o?o.t:""});
+    const allF=rt.length&&rt.every(t=>t.includes("F")),allM=rt.length&&rt.every(t=>t.includes("M"));
+    if(allF)s+=`, all grown women and close girlfriends`;else if(allM)s+=`, all grown men`;
+    if(val("age")[0])s+=`, all ${AGEW[val("age")[0]]} age`;
+    let x=` Every character has a completely different face, bone structure, eye shape, hairstyle and personality, with no repeated or cloned faces, while all share the same signature Big Mouth style.`;
+    if(eth.length)x+=` The cast is ${L(eth)}.`;
+    if(skin.length)x+=` Skin tones range across ${L(lo(skin))}.`;
+    x+=` Each character is dressed for their own age and role, and any kids are dressed age-appropriately with no makeup.`;
+    return[s,x];
+  }
+  const age=val("age")[0],gd=gender(),kid=isKid();
+  let noun=gd==="Female"?(kid?"girl":"woman"):gd==="Male"?(kid?"boy":"man"):(kid?"kid":"character");
+  if(age==="Toddler (2–4)")noun=gd==="Female"?"toddler girl":gd==="Male"?"toddler boy":"toddler";
+  const aw=age&&age!=="Toddler (2–4)"?AGEW[age]+" ":"";
+  let s;
+  if(eth.length>1)s=`a ${aw}${noun} of mixed ${L(eth)} heritage`;
+  else s=`a ${aw}${eth[0]?eth[0]+" ":""}${noun}`;
+  s=s.replace(/^a ([aeiou])/i,"an $1");
+  s+="";
+  if(roles.length)s+=`, cast as the ${L(roles)}`;
+  let x="";
+  if(skin.length)x+=` ${skin.length>1?"Skin tone blends ":"Skin tone is "}${L(lo(skin))}.`;
+  return[s,x];
+}
+function parts(mode){
+  const P={},kid=isKid(),gd=gender(),grp=isGroup();
+  const [subj,subjX]=subject();
+  let size=val("msize")[0]||"Signature Big Mouth";if(mode==="exa")size=SIZEUP[size];
+  P.subject=subj;P.subjX=subjX.trim();
+  const body=g("body"),prop=g("prop");
+  P.body=[body.length?`${L(lo(body))} build`:"",prop.length?`${L(lo(prop))} proportions`:"a short, compact body under an oversized head"].filter(Boolean).join(", ");
+  // mouth
+  let m=`${MOUTH[size]||MOUTH["Signature Big Mouth"]}`;
+  const ex=g("expr"),att=g("att");
+  m+=`. Expression: ${ex.length?ex.map(e=>EXPR[e]?EXPR[e][1]:e+", keeping the mouth huge and wide").join("; blended with "):EXPR["Wide Grin"][1]}`;
+  if(att.length)m+=`, with ${an(att[0])} ${L(lo(att))} attitude`;
+  P.mouth=m;
+  const lc=g("lipc").filter(x=>x!=="No Added Color (Natural)"),lf=g("lipf"),natural=has("lipc","No Added Color (Natural)")||(!lc.length&&(gd==="Male"||kid));
+  P.lips=natural&&!lc.length?`natural, untinted lips${lf.length?" with a "+L(lo(lf))+" finish":" with a subtle healthy sheen"}`:`${lc.length?L(lo(lc))+" ":"juicy "}lips${lf.length?" in "+an(lf[0])+" "+L(lo(lf))+" finish":" in a high-gloss finish"}`;
+  const t=g("teeth"),br=g("braces"),bd=g("bands"),md=g("mdet");
+  P.teeth=[t.length?L(t.map(x=>/Smile$/.test(x)?`${an(x)} ${lo([x])[0]}`:`${/Tooth$/.test(x)?an(x)+" ":""}${lo([x])[0]}`))+(t.some(x=>/Smile$/.test(x))&&t.length===1?"":" showing in the smile"):"a full set of detailed, evenly formed teeth",
+    br.length?`${L(br.map(x=>x.toLowerCase()))}${bd.length?" with "+L(lo(bd))+" bands":""}`:"",
+    md.length?L(lo(md)):""].filter(Boolean).join(", ");
+  if(exprType()==="closed")P.teeth=[br.length?"the teeth and braces stay completely hidden behind the closed lips":"the teeth stay hidden behind the closed lips",md.length?L(lo(md)):""].filter(Boolean).join(", ");
+  if(br.length&&exprType()!=="closed")P.teeth+=". The braces are attached only to the front of the teeth, inside the mouth, never on, over or wrapped around the lips";
+  // face
+  const mk=g("makeup"),la=g("lashes"),ey=g("eyes"),bw=g("brows"),fd=g("fdet"),gr=g("groom"),na=g("nails");
+  P.face=[mk.length?(mk[0]==="No Makeup"&&mk.length===1?"no makeup":`${L(lo(mk.filter(x=>x!=="No Makeup")))} makeup`):"",la.length?`${L(lo(la))} lashes`:"",ey.length?L(lo(ey)):"",bw.length?`${L(lo(bw))} brows`:"",fd.length?L(lo(fd)):"",gr.length?L(lo(gr)):"",na.length?`${L(lo(na))} nails`:""].filter(Boolean).join(", ");
+  // hair
+  const hs=g("hstyle"),ht=g("htex"),hc=g("hcolor"),ha=g("hacc");
+  P.hair=hs.length||ht.length||hc.length||ha.length?[hs.length?L(hs.map(x=>x.toLowerCase())):"hair",ht.length?`with ${L(lo(ht))} texture`:"",hc.length?`in ${L(lo(hc))}`:"",ha.length?`accented with ${L(lo(ha))}`:""].filter(Boolean).join(" "):"";
+  // fashion
+  const of=g("outfit"),cc=g("ccolor"),fb=g("fabric"),ds=g("designer"),jw=g("jewel"),sh=g("shoes");
+  let fa=of.length?`wearing ${L(lo(of))}`:"";
+  if(fb.length)fa+=`${fa?" ":"wearing an outfit "}in ${L(lo(fb))}`;
+  if(cc.length)fa+=`${fa?", with":"with"} ${cc[0]==="Match the Lip Color"&&cc.length===1?"a color story that matches the lip color":an(cc[0])+" "+L(lo(cc))+" color story"}`;
+  if(ds.length)fa+=`${fa?", ":""}${logos?`styled in ${L(ds)} fashion with visible ${L(ds)} logos`:`luxury styling inspired by ${L(ds)}, with no visible brand logos`}`;
+  if(jw.length)fa+=`${fa?", ":""}${L(lo(jw))}`;
+  if(sh.length)fa+=`${fa?", and ":""}${L(lo(sh))}`;
+  P.fashion=fa;
+  // scene
+  const loc=g("loc"),bgc=g("bgc"),bge=g("bge"),li=g("light"),bo=val("bgout")[0];
+  let sc="";
+  if(bo&&bo.startsWith("Transparent"))sc="Isolated character on a fully transparent background (PNG cutout) for stickers and DTF prints, with clean, crisp edges, no scenery, no backdrop, no floor and no shadow on the ground. Any statement text floats on the transparent background too";
+  else if(bo==="Plain White Background")sc="Set on a clean plain white background";
+  else if(loc.length){const o=F.loc.opts.find(x=>x.label===loc[0]);sc=o&&o.group==="Studio Backdrops"?`Set against a ${L(lo(loc)).replace(/ backdrop/g,"")} backdrop`:`Set in a richly detailed ${L(lo(loc))}`;}
+  if(!(bo&&bo.startsWith("Transparent"))){
+    if(bgc.length)sc+=`${sc?" in ":"Background in "}${L(lo(bgc))} tones`;
+    else if(g("ccolor").length&&g("ccolor")[0]!=="Match the Lip Color")sc+=`${sc?", with ":"With "}background colors that match the ${L(lo(g("ccolor")))} color story`;
+    if(bge.length)sc+=`${sc?", with ":"With "}${L(lo(bge))}`;
+  }
+  if(li.length)sc+=`${sc?", lit with ":"Lit with "}${L(lo(li))}`;
+  P.scene=sc;
+  // story & props
+  const story=g("story");P.story=story.length?`The character is ${L(story)}.`.replace("The character is",grp?"The characters are":"The character is"):"";
+  const rd=g("ride"),pr=g("props"),it=g("inter");
+  P.props=[rd.length?`with ${L(lo(rd).map(x=>an(x)+" "+x))} in the scene`:"",pr.length?`props: ${L(lo(pr))}${it.length?" — "+L(lo(it).map(x=>x.replace(" it"," them"))):""}`:""].filter(Boolean).join("; ");
+  // holiday
+  const ho=g("holiday"),to=g("touch");
+  P.holiday=ho.length?`${L(ho)} theme${to.length?" with "+L(lo(to)):""}`:(to.length?L(lo(to)):"");
+  // pose
+  const po=g("pose"),fr=g("frame");
+  P.pose=po.length?`${L(lo(po))} pose`:"";
+  P.frame=(!fr.length||fr[0].startsWith("Full Body"))?"Show the full character head to toe: the entire head, hair and any hat, all the way down to the feet and shoes, completely inside the frame with space around them. Do not crop or cut off the head, hands or feet.":`${lo(fr)[0]} framing.`;
+  // text
+  const ph=(st.phraseText||"").trim(),le=g("letter"),pl=g("place");
+  P.phrase=ph;
+  const tm=tmode();const pv=pl[0]||"";
+  const PLACE={"Above the Character":"above the character","Below the Character":"below the character","Left of the Character":"to the left of the character, with the character on the right","Right of the Character":"to the right of the character, with the character on the left","Behind the Character":"behind the character, partly tucked behind the head","Bottom Banner":"as a bottom banner","Speech Bubble":"inside a speech bubble coming from the character"};
+  const SIDE={"Above the Character":"above the character","Below the Character":"below the character","Left of the Character":"on the left side of the image, with the character placed on the right","Right of the Character":"on the right side of the image, with the character placed on the left","Bottom Banner":"along the bottom of the image"};
+  P.letterT=le.length?L(lo(le)):"glossy 3D";
+  if(tm==="together"&&ph)P.text=`Bold statement typography that reads exactly "${ph}", placed ${PLACE[pv]||"above the character"}, in ${P.letterT} lettering. Keep the text separate from the character so nothing overlaps the face. Spell every word exactly as written, with clean, readable letters.`;
+  else if(tm==="space")P.text=`Leave a large, clean, empty area ${SIDE[pv]||"on one side of the image, with the character placed on the other side"}, about a third of the image, so text can be added later. Do not put any text, words or letters anywhere in the image.`;
+  else P.text="No text, words or letters anywhere in the image.";
+  // style & product
+  const rn=g("render"),prd=g("product"),ra=g("ratio");
+  P.style=rn.length?L(lo(rn)):"high-gloss 3D cartoon";P.styleS=`in ${an(P.style)} ${P.style} style`;
+  P.product=prd.length?L(prd):"";P.ratio=ra.length?ra[0].split(" ")[0]:"";
+  // rules
+  const r=["Every hand is anatomically correct with five fingers","teeth are crisp, detailed and evenly formed"];
+  if(br.length)r.push("braces sit only on the teeth, never on the lips, with clean, precise brackets and bands");
+  if(!grp&&gd==="Female"&&!kid)r.push("she is dressed stylish and classy, never revealing");
+  if(!grp&&gd==="Male")r.push(kid?"he looks like a real boy":"he looks clearly masculine with strong masculine features");
+  if(kid)r.push("the child is dressed age-appropriately with no makeup and nothing grown");
+  if(grp)r.push("women are dressed classy, men look clearly masculine");
+  const sel=[...g("hacc")].join(" ").toLowerCase();
+  const no=[];if(!sel.includes("crown")&&!sel.includes("tiara"))no.push("crowns","tiaras");if(!sel.includes("bow"))no.push("bows");
+  P.rules=cap(r.join(", "))+`. Do not add ${[...no,"extra characters","extra text"].join(", ")}, or anything else that was not chosen.`;
+  return P;
+}
+function cap(s){return s?s[0].toUpperCase()+s.slice(1):s}
+function tmode(){const t=val("tmode")[0]||"";if(t.startsWith("Text Only"))return"textonly";if(t.startsWith("Character Only"))return"none";if(t.startsWith("Character with Open"))return"space";if(t.startsWith("Character + Text"))return"together";return (st.phraseText||"").trim()?"together":"none";}
+function buildTextOnly(mode){
+  const P=parts(mode),ph=(st.phraseText||"").trim()||"YOUR TEXT HERE";
+  const cc=g("ccolor"),ho=g("holiday"),bge=g("bge"),bo=val("bgout")[0]||"",bgc=g("bgc"),loc=g("loc");
+  const out=[];
+  const ts=g("render").filter(x=>!/mouth|caricature|kid|doll|chibi|plush/i.test(x)),tsT=ts.length?" in "+an(ts[0])+" "+L(lo(ts))+" style":"";
+  out.push(`Create a bold, eye-catching statement typography design${tsT} that reads exactly "${ph}"${/[.!?]$/.test(ph)?"":"."} The text is the whole design: no characters, no people, no faces and no mascots.`);
+  out.push(`Lettering: ${P.letterT} letters with dimensional depth, crisp edges and a premium finish${cc.length?", in "+an(cc[0])+" "+L(lo(cc))+" color story":""}. Spell every word exactly as written, with clean, readable letters. Use a strong layout with the key words larger, filling the frame with comfortable space around the edges.`);
+  if(ho.length||bge.length)out.push([ho.length?`${L(ho)} theme.`:"",bge.length?`Decorate around the letters with ${L(lo(bge))}.`:""].filter(Boolean).join(" "));
+  if(bo.startsWith("Transparent"))out.push("Place the typography on a fully transparent background (PNG cutout) for stickers and DTF prints, with clean, crisp edges, no backdrop, no floor and no shadow.");
+  else if(bo==="Plain White Background")out.push("Set on a clean plain white background.");
+  else out.push(`Background: ${bgc.length?L(lo(bgc))+" tones":"colors that match the lettering"}${loc.length?", with a soft, blurred "+L(lo(loc))+" setting behind the letters":""}.`);
+  const fin=g("finish"),finT=fin.length?L(lo(fin)):"vibrant, rich colors, dimensional studio lighting and commercial print quality";
+  out.push(`Designed as ${P.product?"a "+lo([P.product])[0]+" design":"a finished piece"}${P.ratio?" in a "+P.ratio+" aspect ratio":""}. Render finish: ${finT}.`);
+  if(mode==="exa")out.push("Push it further: thicker, more dimensional letters, deeper shine, bolder color and more dramatic lighting, while keeping every word readable.");
+  if(mode==="alt")out.push("Alternative take: a fresh layout, such as the words stacked on several lines, mixing a flowing script with bold block letters, while keeping the exact wording.");
+  out.push("Do not add any characters, people, extra words or anything else that was not chosen.");
+  return out.join("\n\n");
+}
+function dot(s){return s?(/[.!?]$/.test(s)?s:s+"."):""}
+function buildPrompt(mode){
+  if(tmode()==="textonly")return buildTextOnly(mode);
+  const P=parts(mode);
+  if(mode==="grok"){
+    const lines=[
+      `A bold, highly exaggerated Big Mouth caricature illustration ${P.styleS} of ${P.subject}.`,
+      P.subjX,
+      dna(),
+      `Mouth: ${P.mouth.replace(/^(a|an|the) /,"")}; ${P.lips}; ${P.teeth}.`,
+      P.body?`Body: ${P.body}.`:"",
+      P.face?`Face: ${P.face}.`:"",
+      P.hair?`Hair: ${P.hair}.`:"",
+      P.fashion?`Outfit: ${P.fashion}.`:"",
+      P.story?`Moment: ${P.story.replace(/^The characters? (is|are) /,"")}`:"",
+      P.props?`Props: ${P.props.replace(/^props: /,"")}.`:"",
+      P.holiday?`Theme: ${P.holiday}.`:"",
+      P.scene?`Scene: ${P.scene}.`:"",
+      P.pose?`Pose: ${P.pose}.`:"",
+      P.phrase?`Text: exactly "${P.phrase}" in ${g("letter").length?L(lo(g("letter"))):"glossy 3D"} letters, spelled correctly.`:"Text: none.",
+      P.product||P.ratio?`Format: ${[P.product,P.ratio].filter(Boolean).join(", ")}.`:"",
+      `Rules: ${P.rules}`
+    ];
+    return lines.filter(Boolean).join("\n");
+  }
+  let out=[];
+  out.push(`Create a bold, highly exaggerated Big Mouth caricature illustration ${P.styleS} of ${P.subject}.${P.subjX?" "+P.subjX:""}`);
+  out.push(dna());
+  out.push(`${isGroup()?"Every character has":"The character has"} ${P.mouth}. Lips: ${P.lips}. Teeth: ${P.teeth}.`);
+  const looks=[P.body&&`${cap(P.body)}.`,P.face&&`${cap(P.face)}.`,P.hair&&`${cap(P.hair)}.`,P.fashion&&`${cap(P.fashion)}.`].filter(Boolean);
+  if(looks.length)out.push(looks.join(" "));
+  const sc=[P.story,P.props&&dot(cap(P.props)),P.holiday&&dot(cap(P.holiday)),P.scene&&dot(P.scene),P.pose&&dot(cap(P.pose))].filter(Boolean);
+  if(sc.length)out.push(sc.join(" "));
+  out.push(P.frame);
+  out.push(P.text);
+  const fin=g("finish"),finT=fin.length?L(lo(fin)):"vibrant, rich colors, dimensional studio lighting and commercial print quality";
+  if(P.product||P.ratio)out.push(`Designed as ${P.product?"a "+lo([P.product])[0]+" design":"a finished piece"}${P.ratio?" in a "+P.ratio+" aspect ratio":""}. Render finish: ${finT}.`);
+  else out.push(`Render finish: ${finT}.`);
+  if(mode==="exa")out.push("Push everything further: make the mouth even wider and bigger, stretching past the cheeks, deeper glossy shine, juicier lips, a bolder and louder expression, more dramatic lighting and a dynamic camera angle, while keeping the face readable and adding nothing that was not chosen.");
+  if(mode==="alt")out.push("Alternative take: show the same character and every chosen detail in a fresh composition. Use a different camera angle (a low-angle hero shot or an over-the-shoulder view), a new pose, and let the setting and props tell more of the story. Rearrange the background elements so it feels like a new image from the same collection.");
+  out.push(P.rules);
+  return out.join("\n\n");
+}
+function selectionsHTML(){
+  let h="";SECTIONS.forEach(s=>{const rows=s.fields.map(f=>{const v=f.type==="phrase"?(st.phraseText?[st.phraseText]:[]):g(f.id);return v.length?`<div class="sl"><b>${f.label}</b>${esc(v.join(", "))}</div>`:""}).join("");if(rows)h+=`<div style="margin-bottom:14px"><div style="font-weight:800;margin-bottom:6px;color:var(--pink2)">${s.title}</div>${rows}</div>`});
+  if(logos)h+=`<div class="sl"><b>Logos</b>Visible designer logos allowed</div>`;
+  return h||'<span style="color:var(--muted)">Nothing picked yet. Choose a preset or open a section.</span>';
+}
+function renderOut(){
+  const o=$("#out");
+  if(tab==="var"){
+    if(!vlist.length)makeVariations();
+    o.innerHTML=vlist.map((v,i)=>`<div class="vcard"><h4>Variation ${i+1}<button data-vcopy="${i}">Copy</button></h4><p>${esc(v)}</p></div>`).join("");
+    $("#cnt").textContent=`${vlist.length} variation${vlist.length>1?"s":""} · locked sections stay the same, unlocked sections change. Press New Variations after you change your picks.`;
+    $("#bCopy").textContent=vlist.length>1?`Copy All ${vlist.length} Variations`:"Copy Variation";return;}
+  const p=buildPrompt(tab);o.textContent=p;
+  $("#cnt").textContent=`${p.split(/\s+/).length} words · ${p.length} characters`;
+  $("#bCopy").textContent="Copy "+{reg:"Regular",exa:"Exaggerated",alt:"Alternative",grok:"Grok"}[tab]+" Prompt";
+}
+
+/* ============ RANDOM ============ */
+const rand=a=>a[Math.floor(Math.random()*a.length)];
+function rollField(f){
+  if(f.type==="phrase"){st.phraseText=rand(PHR.filter(o=>isKid()?(o.group!=="Sassy"&&!o.t.includes("a")):o.group!=="Kids")).label;return;}
+  if(f.norand)return;
+  delete cu[f.id];
+  const pool=f.opts.filter(o=>allowed(f.id,o)&&!o.t.includes("x"));
+  if(f.id==="roles"&&isGroup()){const n={"Duo":2,"Trio":3}[val("mode")[0]]||5;st.roles=shuffle(pool).slice(0,n).map(o=>o.label);return;}
+  if(f.rnd!==undefined&&Math.random()>f.rnd){st[f.id]=[];return;}
+  if(!pool.length){st[f.id]=[];return;}
+  if(f.type==="one"){st[f.id]=[rand(pool).label];return;}
+  const cap=f.rmax||1;
+  const n=1+Math.floor(Math.random()*cap);
+  st[f.id]=shuffle(pool).slice(0,n).map(o=>o.label);
+}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function applyRoleImplications(){
+  if(isGroup())return;const t=roleTags();
+  if(t.includes("F"))st.gender=["Female"];else if(t.includes("M"))st.gender=["Male"];
+  if(t.includes("K"))st.age=[rand(["Toddler (2–4)","Kid (5–9)","Tween (10–12)"])];
+  else if(t.includes("S"))st.age=["Senior (60+)"];
+  else if(KIDAGES.includes(val("age")[0])&&F.roles.opts.find(o=>o.label===val("roles")[0])?.t.includes("a"))st.age=["Adult (26–39)"];
+}
+function rollSection(sid){
+  const s=SECTIONS.find(x=>x.id===sid);
+  if(sid==="cast"){rollField(F.roles);rollField(F.story);return;}
+  if(sid==="who"){["gender","age","eth","skin","body","prop"].forEach(id=>rollField(F[id]));if(KIDAGES.includes(val("age")[0])&&!roleTags().includes("K"))st.age=[rand(["Young Adult (18–25)","Adult (26–39)","Mature (40–59)","Senior (60+)"])];applyRoleImplications();prune();["body","prop"].forEach(id=>{if(!val(id).length)rollField(F[id])});if(val("eth").length>2)st.eth=st.eth.slice(0,1);if(val("skin").length>1)st.skin=st.skin.slice(0,1);return;}
+  s.fields.forEach(rollField);
+  if(sid==="mouth"&&has("age","Toddler (2–4)")){st.braces=[];st.bands=[];}
+  if(sid==="mouth"&&exprType()==="closed"){st.braces=[];st.bands=[];}
+  if(sid==="face"&&has("makeup","No Makeup"))st.eyes=[];
+  if(sid==="face"&&gender()==="Male"){st.makeup=[];st.lashes=[];if(Math.random()<.6)st.nails=[];}
+  if(sid==="hol"&&!val("holiday").length)st.touch=[];
+  if(sid==="props"&&!val("props").length)st.inter=[];
+  if(sid==="style"){if(!val("render").length)st.render=["High Gloss 3D Cartoon"];if(isKid()&&!has("render","Big Mouth Kid Cartoon"))st.render=["Big Mouth Kid Cartoon",...val("render")].slice(0,2);}
+}
+/* Story fields stay together so every image makes sense; look fields change */
+const STORY=new Set(["tmode","place","roles","story","gender","age","loc","ride","props","inter","holiday","touch","outfit","ccolor","shoes","pose","product","ratio","bgout","phrase"]);
+function rollLook(sid){
+  const s=SECTIONS.find(x=>x.id===sid);
+  s.fields.forEach(f=>{if(!STORY.has(f.id))rollField(f);});
+  if(sid==="mouth"&&has("age","Toddler (2–4)")){st.braces=[];st.bands=[];}
+  if(sid==="mouth"&&exprType()==="closed"){st.braces=[];st.bands=[];}
+  if(sid==="scene"&&val("ccolor").length)st.bgc=[];
+  if(sid==="who"){if(val("eth").length>2)st.eth=st.eth.slice(0,1);if(isGroup())st.skin=shuffle(F.skin.opts).slice(0,3).map(o=>o.label);else if(val("skin").length>1)st.skin=st.skin.slice(0,1);}
+  if(sid==="face"&&has("makeup","No Makeup"))st.eyes=[];
+  if(sid==="face"&&gender()==="Male"){st.makeup=[];st.lashes=[];if(Math.random()<.6)st.nails=[];}
+  if(sid==="hair"&&Math.random()<.7){const nat=["Jet Black","Natural Black","Dark Brown","Chocolate","Honey Blonde","Auburn","Burgundy"].concat(val("age")[0]==="Senior (60+)"?["Silver","Gray","Salt & Pepper"]:[]);st.hcolor=[rand(nat)];}
+  if(sid==="style"){if(!val("render").length)st.render=["High Gloss 3D Cartoon"];if(isKid()&&!has("render","Big Mouth Kid Cartoon"))st.render=["Big Mouth Kid Cartoon",...val("render")].slice(0,2);}
+}
+const ORDER=["cast","who","mouth","face","hair","fashion","scene","props","hol","style"];
+function rollUnlockedLooks(){ORDER.forEach(sid=>{if(!locks[sid]){rollLook(sid);prune();}});}
+function showVar(){tab="var";document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x.dataset.t==="var"));makeVariations();renderOut();}
+function variation(){showVar();toast(`${vcount} new variation${vcount>1?"s":""}`);if(innerWidth<1020)$(".panel").scrollIntoView({behavior:"smooth"});}
+function surprise(){
+  const keep={product:st.product,ratio:st.ratio,bgout:st.bgout};
+  const p=rand(PRESETS);st={};cu={};
+  for(const k in p.v){if(!STORY.has(k))continue;if(k==="phrase")st.phraseText=p.v[k];else st[k]=p.v[k].slice();}
+  if(!st.mode)st.mode=["Solo"];
+  if(!isGroup()){
+    if(!gender())st.gender=[rand(["Female","Male"])];
+    if(!val("age").length){const t=roleTags();st.age=[t.includes("K")?rand(["Toddler (2–4)","Kid (5–9)","Tween (10–12)"]):t.includes("S")?"Senior (60+)":rand(["Young Adult (18–25)","Adult (26–39)","Mature (40–59)"])];}
+  }
+  prune();
+  if(!val("ccolor").length)rollField(F.ccolor);
+  if(!val("pose").length)rollField(F.pose);
+  ORDER.forEach(sid=>{rollLook(sid);prune();});
+  Object.assign(st,Object.fromEntries(Object.entries(keep).filter(([k,v])=>v)));
+  renderAll();toast(`Surprise: ${p.n} theme`);
+}
+
+/* ============ MULTI VARIATIONS ============ */
+let vlist=[],vcount=1;
+function makeVariations(){
+  const saveSt=JSON.parse(JSON.stringify(st)),saveCu=JSON.parse(JSON.stringify(cu));
+  const order=["cast","who","mouth","face","hair","fashion","scene","props","hol","style"];
+  vlist=[];const used=[];
+  for(let i=0;i<vcount;i++){
+    st=JSON.parse(JSON.stringify(saveSt));cu=JSON.parse(JSON.stringify(saveCu));
+    rollUnlockedLooks();
+    if(!locks.fashion){const prev=val("ccolor").join();for(let k=0;k<6;k++){rollField(F.ccolor);if(val("ccolor").join()!==prev)break;}fitOutfit();prune();if(val("ccolor").length)st.bgc=[];}
+    if(!locks.scene&&!val("story").length&&val("loc").length){const cur=val("loc")[0];const pool=[...new Set(themeHits().flatMap(t=>LOCFIT[t.l]?LOCFIT[t.l].split("; "):[]))].filter(l=>l!==cur&&F.loc.opts.some(x=>x.label===l&&allowed("loc",x)));if(pool.length)st.loc=[rand(pool)];}
+    if(saveSt.phraseText){const pool=themedPhrases().filter(x=>x!==saveSt.phraseText&&!used.includes(x));const pick=pool.length?rand(pool):rand(themedPhrases());st.phraseText=pick;used.push(pick);}
+    vlist.push(buildPrompt("reg"));
+  }
+  st=saveSt;cu=saveCu;
+}
+
+/* ============ PRESETS ============ */
+function renderPresets(){
+  $("#pfilters").innerHTML=PFILTERS.map(f=>`<button class="fchip ${pfilter===f?"on":""}" data-pf="${f}">${f}</button>`).join("");
+  const q=$("#psearch").value.toLowerCase();
+  const list=PRESETS.map((p,i)=>({...p,i})).filter(p=>(pfilter==="All"||p.t.includes(pfilter))&&(p.n+" "+p.d+" "+p.t.join(" ")).toLowerCase().includes(q));
+  const show=(pshowAll||q||pfilter!=="All")?list:list.slice(0,8);
+  $("#pgrid").innerHTML=show.map(p=>`<div class="pcard"><div class="ptags">${p.t.slice(0,3).map(t=>`<span>${t}</span>`).join("")}</div><h3>${p.n}</h3><p>${p.d}</p>
+   <div class="pbtns"><button class="btn pink sm" data-apply="${p.i}">Apply</button><button class="btn ghost sm" data-prev="${p.i}">Preview</button></div></div>`).join("")||'<div class="empty">No presets match.</div>';
+  $("#pmore").style.display=(!q&&pfilter==="All"&&list.length>8)?"block":"none";
+  $("#pmore").textContent=pshowAll?"Show fewer presets":`Show all ${list.length} presets`;
+}
+function applyPreset(i){
+  const p=PRESETS[i];st={};cu={};
+  for(const k in p.v){if(k==="phrase")st.phraseText=p.v[k];else st[k]=p.v[k].slice();}
+  if(!st.mode)st.mode=["Solo"];
+  openSec="cast";renderAll();closeModal();toast(`${p.n} applied`);
+  document.getElementById("secs").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function previewPreset(i){
+  const p=PRESETS[i];
+  const rows=Object.entries(p.v).map(([k,v])=>`<div class="mrow"><b>${k==="phrase"?"Phrase":F[k].label}</b><span>${esc(Array.isArray(v)?v.join(", "):v)}</span></div>`).join("");
+  $("#mbox").innerHTML=`<div class="kicker">Preset preview</div><h3>${p.n}</h3><p style="color:var(--muted)">${p.d}</p>${rows}<div class="mbtns"><button class="btn pink" data-apply="${i}">Apply this preset</button><button class="btn ghost" data-close>Close</button></div>`;
+  $("#modal").classList.add("show");
+}
+function closeModal(){$("#modal").classList.remove("show")}
+
+/* ============ EVENTS ============ */
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("show");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("show"),1600)}
+function closePops(except){document.querySelectorAll(".pick.on").forEach(p=>{if(p!==except)p.classList.remove("on")})}
+async function copy(text){try{await navigator.clipboard.writeText(text)}catch(e){const t=document.createElement("textarea");t.value=text;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove()}toast("Copied")}
+
+document.addEventListener("click",e=>{
+  const t=e.target;
+  const dice=t.closest("[data-dice]");if(dice){e.stopPropagation();rollSection(dice.dataset.dice);prune();renderAll();toast("Section surprised");return;}
+  const lk=t.closest("[data-lock]");if(lk){e.stopPropagation();locks[lk.dataset.lock]=!locks[lk.dataset.lock];renderAll();return;}
+  const sh=t.closest("[data-open]");if(sh){openSec=openSec===sh.dataset.open?null:sh.dataset.open;closePops();renderAll();return;}
+  const rm=t.closest("[data-rm]");if(rm){const id=rm.dataset.rm;st[id]=val(id).filter(x=>x!==rm.dataset.v);renderAll();return;}
+  const ap=t.closest("[data-apply]");if(ap){applyPreset(+ap.dataset.apply);return;}
+  const pv=t.closest("[data-prev]");if(pv){previewPreset(+pv.dataset.prev);return;}
+  if(t.closest("[data-close]")||t.id==="modal"){closeModal();return;}
+  const pf=t.closest("[data-pf]");if(pf){pfilter=pf.dataset.pf;renderPresets();return;}
+  const pick=t.closest(".pick");
+  if(pick){
+    const id=pick.dataset.f;
+    if(t.closest(".pbtn")){const open=!pick.classList.contains("on");closePops();if(open){pick.classList.add("on");const s=pick.querySelector(".pop input");s.value="";renderOpts(pick);setTimeout(()=>s.focus(),10);}return;}
+    const opt=t.closest(".opt");
+    if(opt&&!opt.classList.contains("dis")){
+      const v=opt.dataset.o;
+      if(id==="phraseBank"){st.phraseText=v;pick.classList.remove("on");renderAll();return;}
+      const f=F[id];
+      if(f.type==="one"){st[id]=val(id)[0]===v?[]:[v];delete cu[id];pick.classList.remove("on");}
+      else{const a=val(id);st[id]=a.includes(v)?a.filter(x=>x!==v):[...a,v].slice(0,f.max);renderOpts(pick,pick.querySelector(".pop input").value);}
+      if(["gender","age","roles","mode"].includes(id))prune();
+      renderAll();return;
+    }
+    const act=t.closest("[data-act]");
+    if(act){const a=act.dataset.act;
+      if(id==="phraseBank"){st.phraseText=rand(PHR).label;pick.classList.remove("on");renderAll();return;}
+      if(a==="surprise"){const f=F[id];const save=f.rnd;f.rnd=undefined;rollField(f);f.rnd=save;if(id==="roles")applyRoleImplications();prune();}
+      if(a==="clear"){st[id]=[];delete cu[id];}
+      if(a==="custom"){if(F[id].type==="one")st[id]=[];cu[id]=cu[id]||"";pick.classList.remove("on");renderAll();pick.querySelector(".cin").focus();return;}
+      pick.classList.remove("on");renderAll();return;}
+    return;
+  }
+  closePops();
+});
+document.addEventListener("input",e=>{
+  const t=e.target;
+  if(t.closest(".pop")&&t.matches(".pop input")){renderOpts(t.closest(".pick"),t.value);return;}
+  if(t.classList.contains("cin")){const id=t.closest(".pick").dataset.f;cu[id]=t.value;renderOutOnly();return;}
+  if(t.id==="phraseIn"){st.phraseText=t.value;renderOutOnly();return;}
+  if(t.dataset.cc){const v=t.value.trim();if(v)cu[t.dataset.cc]=v;else delete cu[t.dataset.cc];renderOutOnly();return;}
+  if(t.id==="psearch"){renderPresets();return;}
+});
+function renderOutOnly(){renderOut();}
+document.addEventListener("change",e=>{
+  const t=e.target;
+  if(t.dataset.chk){const id=t.dataset.chk,f=F[id],a=val(id);
+    if(t.checked){if(a.length>=f.max){t.checked=false;toast(`Up to ${f.max} styles`);return;}st[id]=[...a,t.value];}
+    else st[id]=a.filter(x=>x!==t.value);
+    renderAll();return;}
+  if(t.id==="logoTog"){logos=t.checked;renderOut();return;}
+  if(t.classList.contains("cin"))renderAll();
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closePops();closeModal();}});
+$("#tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)return;tab=b.dataset.t;if(tab==="var")makeVariations();document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===b));renderOut();});
+$("#bCopy").onclick=()=>copy(tab==="var"?vlist.map((v,i)=>`=== VARIATION ${i+1} ===\n${v}`).join("\n\n"):buildPrompt(tab));
+$("#bCopyAll").onclick=()=>copy(["REGULAR","EXAGGERATED","ALTERNATIVE"].map((n,i)=>`=== ${n} PROMPT ===\n`+buildPrompt(["reg","exa","alt"][i])).join("\n\n"));
+$("#vbar").addEventListener("click",e=>{const b=e.target.closest("[data-vn]");if(b){vcount=+b.dataset.vn;document.querySelectorAll(".vn").forEach(x=>x.classList.toggle("on",x===b));showVar();}});
+$("#bNewVar").onclick=()=>{showVar();toast("New variations");};
+$("#out").addEventListener("click",e=>{const b=e.target.closest("[data-vcopy]");if(b)copy(vlist[+b.dataset.vcopy]);});
+$("#bVar").onclick=variation;
+$("#bSurprise").onclick=surprise;
+$("#bFresh").onclick=()=>{fresh();openSec="cast";renderAll();toast("Fresh start");};
+$("#pmore").onclick=()=>{pshowAll=!pshowAll;renderPresets();};
+
+buildSections();renderPresets();renderAll();
+</script>
+</body>
+</html>
