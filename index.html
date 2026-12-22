@@ -138,6 +138,8 @@ h1,h2,h3{font-family:"Bricolage Grotesque",Inter,sans-serif;margin:0}
 .ph1{padding:16px 18px;border-bottom:1px solid var(--line);background:linear-gradient(135deg,#ff3e8814,#22c57910)}
 .ph1 h2{font-size:22px;font-weight:800;margin-top:3px}
 .ph1 p{margin:4px 0 0;font-size:12.5px;color:var(--muted)}
+.tabhint{margin:0 12px 10px;padding:10px 12px;border-left:3px solid var(--green,#22C579);background:var(--card2);border-radius:8px;font-size:13px;line-height:1.45;color:#FAFAF9}
+.tabhint b{color:#FF74AC}
 .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:12px}
 .vbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px;margin:0 12px 10px;background:var(--card2);border:1px solid var(--line);border-radius:12px}
 .vbar span{font-size:13px;font-weight:700;margin-right:2px}
@@ -217,7 +219,7 @@ footer b{color:var(--pink2)}
       <div class="ph1">
         <div class="kicker">Updates as you pick</div>
         <h2>Your Prompts</h2>
-        <p>Three versions of your character, plus up to 5 variations.</p>
+        <p>Pick a tab to see what each one gives you.</p>
       </div>
       <div class="tabs" id="tabs">
         <button class="tab on" data-t="reg">Regular</button>
@@ -225,6 +227,7 @@ footer b{color:var(--pink2)}
         <button class="tab" data-t="alt">Alternative</button>
         <button class="tab" data-t="var">Variations</button>
       </div>
+      <div class="tabhint" id="tabhint"></div>
       <div class="vbar" id="vbar"><span>How many variations?</span>
         <button class="vn on" data-vn="1">1</button><button class="vn" data-vn="2">2</button><button class="vn" data-vn="3">3</button><button class="vn" data-vn="4">4</button><button class="vn" data-vn="5">5</button>
         <button class="btn green" id="bNewVar">New Variations</button>
@@ -962,7 +965,12 @@ function selectionsHTML(){
   if(logos)h+=`<div class="sl"><b>Logos</b>Visible designer logos allowed</div>`;
   return h||'<span style="color:var(--muted)">Nothing picked yet. Choose a preset or open a section.</span>';
 }
-function renderOut(){
+const TAB_HINTS={
+ reg:"<b>Regular:</b> one prompt for one image, your character exactly as you set it up.",
+ exa:"<b>Exaggerated:</b> the same character turned all the way up: bigger mouth, bigger expression, bolder color and more drama.",
+ alt:"<b>Alternative:</b> the same character and details in a new shot: a different camera angle, a new pose and a rearranged background. Use it when Regular isn't giving you the picture you want.",
+ var:"<b>Variations:</b> 1 to 5 <u>different</u> images, not copies. Each one gets new colors, a new outfit, a new background and a new quote, while the character stays the same. Lock a section to keep it in every variation. Paste each variation into your image tool on its own."};
+function renderOut(){const th=document.getElementById("tabhint");if(th)th.innerHTML=TAB_HINTS[tab]||"";
   const o=$("#out");
   if(tab==="var"){
     if(!vlist.length)makeVariations();
