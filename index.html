@@ -138,6 +138,7 @@ h1,h2,h3{font-family:"Bricolage Grotesque",Inter,sans-serif;margin:0}
 .ph1{padding:16px 18px;border-bottom:1px solid var(--line);background:linear-gradient(135deg,#ff3e8814,#22c57910)}
 .ph1 h2{font-size:22px;font-weight:800;margin-top:3px}
 .ph1 p{margin:4px 0 0;font-size:12.5px;color:var(--muted)}
+.tab small{display:block;font-size:10.5px;font-weight:500;line-height:1.25;margin-top:3px;opacity:.85;text-transform:none;letter-spacing:0}
 .tabhint{margin:0 12px 10px;padding:10px 12px;border-left:3px solid var(--green,#22C579);background:var(--card2);border-radius:8px;font-size:13px;line-height:1.45;color:#FAFAF9}
 .tabhint b{color:#FF74AC}
 .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:12px}
@@ -222,10 +223,10 @@ footer b{color:var(--pink2)}
         <p>Pick a tab to see what each one gives you.</p>
       </div>
       <div class="tabs" id="tabs">
-        <button class="tab on" data-t="reg">Regular</button>
-        <button class="tab" data-t="exa">Exaggerated</button>
-        <button class="tab" data-t="alt">Alternative</button>
-        <button class="tab" data-t="var">Variations</button>
+        <button class="tab on" data-t="reg">Regular<small>Your character as you set it</small></button>
+        <button class="tab" data-t="exa">Exaggerated<small>Everything turned up</small></button>
+        <button class="tab" data-t="alt">Alternative<small>New angle, pose &amp; background</small></button>
+        <button class="tab" data-t="var">Variations<small>1–5 different images</small></button>
       </div>
       <div class="tabhint" id="tabhint"></div>
       <div class="vbar" id="vbar"><span>How many variations?</span>
