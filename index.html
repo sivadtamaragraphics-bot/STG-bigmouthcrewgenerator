@@ -395,6 +395,41 @@ const SECTIONS=[
     "Spring":"Black History Month; Easter; Mother's Day; Valentine's Day; Women's History Month",
     "Summer":"Back to School; Father's Day; Fourth of July; Juneteenth",
     "Fall":"Game Day; HBCU Homecoming; Halloween; Homecoming; Thanksgiving"}},
+  {id:"hobj",label:"Holiday Objects",type:"multi",max:5,rmax:3,full:1,g:{
+    "Christmas":"Wrapped Gift Boxes; Christmas Tree; Glass Ornaments; Candy Canes; Stockings; Gingerbread House; Gingerbread Cookies; Hot Cocoa Mug; Santa Hat; Nutcracker; Wreath; Mistletoe; Poinsettias; Snowflakes; Sleigh; Reindeer Antlers Headband; Ugly Christmas Sweater",
+    "Hanukkah":"Menorah with Candles; Dreidels; Chocolate Gelt; Blue & Silver Gifts; Latkes Platter; Sufganiyot Donuts; Star of David Garland; Blue & White Balloons",
+    "Kwanzaa":"Kinara with Seven Candles; Mkeka Mat; Unity Cup; Ears of Corn; Fruit Basket; Kente Cloth; Red, Black & Green Gifts; Handmade Gifts",
+    "MLK Day":"Dream Banner; Vintage Podium & Microphone; Stack of Books; Peace Doves; Unity Hands Sign; Volunteer Service Gear",
+    "New Year's Eve":"Champagne Glasses; Confetti; Party Hats; Noisemakers; Disco Ball; Countdown Clock; Gold Balloons; Fireworks; Sparklers; 2027 Glasses",
+    "Black History Month":"Stack of Books; Kente Cloth; Vintage Records; Red, Black & Green Banner; Graduation Cap; Paintbrush & Easel; Microphone",
+    "Valentine's Day":"Heart Balloons; Red Roses Bouquet; Box of Chocolates; Teddy Bear; Love Letters; Cupid's Arrow; Heart Confetti; Heart-Shaped Glasses",
+    "Women's History Month":"Power Suit Blazer; Bouquet of Flowers; Stack of Books; Crown of Flowers; Laptop & Planner; Trophy",
+    "Easter":"Easter Basket; Decorated Eggs; Bunny Ears; Chocolate Bunny; Spring Flowers; Jelly Beans; Easter Bonnet; Pastel Balloons",
+    "Mother's Day":"Flower Bouquet; Breakfast Tray; Gift Box with Bow; Card That Says Mom; Spa Robe; Teacup",
+    "Father's Day":"Grill & Tongs; Necktie; Tool Belt; Fishing Rod; Gift Box with Bow; Recliner Chair; Remote Control; World's Best Dad Mug",
+    "Fourth of July":"Fireworks; Sparklers; Grill & Burgers; Watermelon Slices; Red, White & Blue Balloons; Star Sunglasses; Flag Bunting; Cooler",
+    "Juneteenth":"Red Strawberry Soda; Red Velvet Cake; Grill & Plates; Red, Black & Green Banner; Freedom Balloons; Lawn Chairs; Watermelon Slices",
+    "Back to School":"Backpack; Lunchbox; Stack of Books; Crayons & Pencils; Apple; Chalkboard; School Bus; Notebook",
+    "Game Day":"Foam Finger; Football; Pom-Poms; Team Jersey; Nachos & Wings; Stadium Cup; Pennant Flag; Tailgate Grill",
+    "HBCU Homecoming":"Stadium Seats; Marching Band Drum; Pom-Poms; Tailgate Tent; Foam Finger; Pennant Flag; Turkey Leg; Homecoming Court Sash",
+    "Homecoming":"Homecoming Corsage; Football; Pom-Poms; Crown Sash; Stadium Lights; Pennant Flag",
+    "Halloween":"Jack-o'-Lanterns; Candy Bucket; Witch Hat; Bats; Spider Webs; Candy Corn; Costume Mask; Broomstick; Black Cat",
+    "Thanksgiving":"Roasted Turkey; Sweet Potato Pie; Mac & Cheese Pan; Pumpkins; Fall Leaves; Cornucopia; Dinner Table; Cranberry Sauce",
+    "Birthday":"Birthday Cake with Candles; Balloons; Party Hat; Gift Boxes; Confetti; Birthday Sash; Number Balloons; Cupcakes",
+    "Wedding":"Wedding Cake; Bouquet; Wedding Rings; Champagne Glasses; Flower Arch; Veil; Rose Petals",
+    "Anniversary":"Champagne Glasses; Red Roses; Heart Balloons; Candlelit Dinner; Gift Box; Photo Frame",
+    "Graduation":"Cap & Gown; Diploma; Tassel; Balloons; Class Year Sign; Flower Lei; Money Lei",
+    "Baby Shower":"Baby Bottles; Diaper Cake; Baby Blocks; Rattles; Stroller; Balloons; Baby Booties; Gift Bags",
+    "Bridal Shower":"Bride Sash; Champagne Glasses; Flower Bouquet; Gift Boxes; Balloons; Ring Balloon",
+    "Engagement":"Engagement Ring Box; Champagne Glasses; Rose Petals; Heart Balloons; Ring Balloon",
+    "Gender Reveal":"Pink & Blue Balloons; Big Reveal Balloon; Confetti Cannon; Question Mark Sign; Baby Booties",
+    "Family Reunion":"Matching Reunion T-Shirts; Grill & Plates; Folding Tables; Spades Cards; Lawn Chairs; Cooler; Family Photo Frame",
+    "Girls Trip":"Rolling Suitcase; Passport; Oversized Sunglasses; Tropical Drinks; Beach Hat; Pool Float",
+    "Housewarming":"House Keys; Potted Plants; Gift Basket; Candles; Moving Boxes; Wine Bottle with Bow",
+    "Prom":"Corsage; Boutonniere; Prom Crown; Limo; Disco Ball; Balloons",
+    "Retirement":"Beach Chair; Fishing Rod; Gift Box; Golf Clubs; Cake; Balloons; Calendar with Days Crossed Off",
+    "Pastor Appreciation":"Flower Arrangement; Plaque; Gift Basket; Cake; Card",
+    "Teacher Appreciation":"Apple; Coffee Mug; Stack of Books; Gift Card Bouquet; Flowers; Chalkboard; School Supplies"}},
   {id:"touch",label:"Holiday Touches",type:"multi",max:3,o:"Holiday Accessory (hat, headband, scarf); Holiday Outfit Twist; Matching Family Outfits; Seasonal Food; Themed Balloons; Themed Decorations; Twinkle Lights; Wrapped Gifts"}
 ]},
 {id:"style",title:"Phrase, Style & Product",hint:"Text, lettering, art style, size",fields:[
@@ -620,6 +655,7 @@ function isGroup(){const m=val("mode")[0];return !!m&&m!=="Solo";}
 function gender(){const g=val("gender")[0];if(g)return g;const t=roleTags();if(!isGroup()){if(t.includes("F")&&!t.includes("M"))return"Female";if(t.includes("M")&&!t.includes("F"))return"Male";}return"";}
 function isKid(){if(isGroup())return false;const a=val("age")[0];if(a)return KIDAGES.includes(a);return roleTags().includes("K");}
 function allowed(fid,o){
+  if(fid==="hobj"){const h=val("holiday");return !h.length||h.includes(o.group);}
   if(F[fid].id==="roles")return !(o.t.includes("a")&&isKid());
   if(isGroup())return true;
   const t=o.t,kid=isKid(),g=gender();
@@ -862,8 +898,9 @@ function parts(mode){
   const rd=g("ride"),pr=g("props"),it=g("inter");
   P.props=[rd.length?`with ${L(lo(rd).map(x=>an(x)+" "+x))} in the scene`:"",pr.length?`props: ${L(lo(pr))}${it.length?" — "+L(lo(it).map(x=>x.replace(" it"," them"))):""}`:""].filter(Boolean).join("; ");
   // holiday
-  const ho=g("holiday"),to=g("touch");
+  const ho=g("holiday"),to=g("touch"),hob=g("hobj");
   P.holiday=ho.length?`${L(ho)} theme${to.length?" with "+L(lo(to)):""}`:(to.length?L(lo(to)):"");
+  if(hob.length)P.holiday=(P.holiday?P.holiday+", ":"")+`with ${L(hob)} placed around the character as festive holiday objects`;
   // pose
   const po=g("pose"),fr=g("frame");
   P.pose=po.length?`${L(lo(po))} pose`:"";
@@ -988,6 +1025,7 @@ const rand=a=>a[Math.floor(Math.random()*a.length)];
 function rollField(f){
   if(f.type==="phrase"){st.phraseText=rand(PHR.filter(o=>isKid()?(o.group!=="Sassy"&&!o.t.includes("a")):o.group!=="Kids")).label;return;}
   if(f.norand)return;
+  if(f.id==="hobj"&&!val("holiday").length){st.hobj=[];return;}
   delete cu[f.id];
   const pool=f.opts.filter(o=>allowed(f.id,o)&&!o.t.includes("x"));
   if(f.id==="roles"&&isGroup()){const n={"Duo":2,"Trio":3}[val("mode")[0]]||5;st.roles=shuffle(pool).slice(0,n).map(o=>o.label);return;}
